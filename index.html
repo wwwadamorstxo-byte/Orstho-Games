@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ORSTHO GAMES — Игры и гайды</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;600;700&display=swap');
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background:#050507;
+    color:#e8e8f0;
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+  }
+
+  .bg-gradient {
+    position: fixed;
+    inset: -30%;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 20% 20%, #ff00cc 0%, transparent 45%),
+      radial-gradient(circle at 80% 30%, #00e5ff 0%, transparent 45%),
+      radial-gradient(circle at 50% 80%, #7b2ff7 0%, transparent 50%),
+      radial-gradient(circle at 10% 90%, #00ff9d 0%, transparent 40%);
+    filter: blur(90px) saturate(140%);
+    opacity: 0.55;
+    animation: moveGradient 18s ease-in-out infinite alternate;
+  }
+  @keyframes moveGradient {
+    0%   { transform: translate(0,0) scale(1); }
+    50%  { transform: translate(-4%, 3%) scale(1.08); }
+    100% { transform: translate(4%, -3%) scale(1.03); }
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: rgba(5,5,7,0.55);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 14px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top: calc(14px + env(safe-area-inset-top));
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-emblem {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(0,229,255,0.7)) drop-shadow(0 0 18px rgba(255,0,204,0.5));
+    animation: emblemPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes emblemPulse {
+    0%, 100% { transform: scale(1);    filter: drop-shadow(0 0 8px rgba(0,229,255,0.7)) drop-shadow(0 0 18px rgba(255,0,204,0.5)); }
+    50%      { transform: scale(1.08); filter: drop-shadow(0 0 14px rgba(0,229,255,1))  drop-shadow(0 0 28px rgba(255,0,204,0.8)); }
+  }
+
+  .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 21px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1;
+    background: linear-gradient(90deg, #ff00cc 0%, #00e5ff 50%, #00ff9d 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 8px rgba(0,229,255,0.6)) drop-shadow(0 0 18px rgba(255,0,204,0.45));
+    animation: logoShine 5s linear infinite, logoPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes logoShine {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes logoPulse {
+    0%, 100% { filter: drop-shadow(0 0 8px rgba(0,229,255,0.6)) drop-shadow(0 0 18px rgba(255,0,204,0.45)); }
+    50%      { filter: drop-shadow(0 0 16px rgba(0,229,255,1))   drop-shadow(0 0 32px rgba(255,0,204,0.85)); }
+  }
+  .logo small {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 8px;
+    letter-spacing: 4px;
+    color: #9aa0b4;
+    margin-top: 3px;
+    -webkit-text-fill-color: #9aa0b4;
+    filter: none;
+  }
+
+  .menu-btn {
+    width:40px; height:40px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+    color:#e8e8f0;
+    font-size:18px;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+  }
+
+  main { padding: 24px 18px 60px; max-width: 1100px; margin: 0 auto; }
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    line-height:1.15;
+    margin-bottom:8px;
+    letter-spacing: 1px;
+  }
+  h1 span {
+    background: linear-gradient(90deg,#ff00cc,#00e5ff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .subtitle { color:#9aa0b4; font-size:15px; margin-bottom:28px; }
+
+  h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    margin: 34px 0 16px;
+    letter-spacing: 1px;
+    display:flex; align-items:center; gap:10px;
+  }
+  h2::before {
+    content:"";
+    width:6px; height:22px;
+    border-radius:3px;
+    background: linear-gradient(180deg,#ff00cc,#00e5ff);
+    box-shadow: 0 0 14px rgba(0,229,255,0.8);
+  }
+
+  .games-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap:14px;
+  }
+  .game-card {
+    position:relative;
+    border-radius:18px;
+    padding:16px;
+    background: rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow:hidden;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .game-card:active { transform: scale(0.97); }
+  .game-card::after {
+    content:"";
+    position:absolute;
+    inset:-40%;
+    background: radial-gradient(circle at 30% 20%, rgba(0,229,255,0.25), transparent 60%);
+    opacity:0;
+    transition: opacity .3s;
+  }
+  .game-card:hover::after { opacity:1; }
+
+  .game-emoji {
+    font-size:34px;
+    margin-bottom:10px;
+    display:block;
+    filter: drop-shadow(0 0 12px rgba(0,229,255,0.6));
+  }
+  .game-name {
+    font-weight:700;
+    font-size:15px;
+    margin-bottom:4px;
+  }
+  .game-tag {
+    font-size:11px;
+    color:#00e5ff;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+
+  .guide-list { display:flex; flex-direction:column; gap:12px; }
+  .guide-item {
+    display:flex; align-items:center; gap:14px;
+    padding:14px 16px;
+    border-radius:16px;
+    background: rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.07);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    text-decoration:none;
+    color:#e8e8f0;
+    transition: border-color .25s, transform .25s;
+  }
+  .guide-item:active { transform: scale(0.98); }
+  .guide-item:hover { border-color: rgba(255,0,204,0.5); }
+
+  .guide-num {
+    flex-shrink:0;
+    width:38px; height:38px;
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight:800;
+    font-size:13px;
+    background: linear-gradient(135deg,#ff00cc,#00e5ff);
+    color:#050507;
+    box-shadow: 0 0 16px rgba(0,229,255,0.45);
+  }
+  .guide-title { font-weight:600; font-size:15px; }
+  .guide-sub { font-size:12px; color:#9aa0b4; margin-top:2px; }
+
+  .footer {
+    text-align:center;
+    color:#6b7085;
+    font-size:12px;
+    margin-top:48px;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .to-top {
+    position: fixed;
+    right: 18px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    width:48px; height:48px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.15);
+    background: rgba(10,10,15,0.7);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color:#00e5ff;
+    font-size:20px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 0 22px rgba(0,229,255,0.35);
+    text-decoration:none;
+  }
+
+  @media (max-width: 360px) {
+    .logo { font-size: 17px; letter-spacing: 1px; }
+    .logo-emblem { width: 32px; height: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+
+<header>
+  <div class="logo-wrap">
+    <svg class="logo-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="emblemGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ff00cc"/>
+          <stop offset="50%" stop-color="#00e5ff"/>
+          <stop offset="100%" stop-color="#00ff9d"/>
+        </linearGradient>
+      </defs>
+      <path d="M16 24 H48 C54 24 58 29 58 36 C58 44 52 48 47 48 C43 48 41 45 38 43 H26 C23 45 21 48 17 48 C12 48 6 44 6 36 C6 29 10 24 16 24 Z"
+            stroke="url(#emblemGrad)" stroke-width="3" fill="rgba(0,229,255,0.06)"/>
+      <rect x="18" y="31" width="10" height="3" rx="1.5" fill="url(#emblemGrad)"/>
+      <rect x="21.5" y="27.5" width="3" height="10" rx="1.5" fill="url(#emblemGrad)"/>
+      <circle cx="44" cy="30" r="2.5" fill="url(#emblemGrad)"/>
+      <circle cx="48.5" cy="34.5" r="2.5" fill="url(#emblemGrad)"/>
+      <circle cx="44" cy="39" r="2.5" fill="url(#emblemGrad)"/>
+      <circle cx="39.5" cy="34.5" r="2.5" fill="url(#emblemGrad)"/>
+    </svg>
+
+    <div class="logo">
+      ORSTHO GAMES
+      <small>NEON GAME HUB</small>
+    </div>
+  </div>
+  <button class="menu-btn" aria-label="Меню">☰</button>
+</header>
+
+<main>
+  <h1>Популярные <span>игры</span> и гайды</h1>
+  <p class="subtitle">Топ проектов этого месяца и короткие руководства, чтобы начать играть сразу.</p>
+
+  <h2>Популярные игры</h2>
+  <div class="games-grid">
+    <div class="game-card">
+      <span class="game-emoji">🎯</span>
+      <div class="game-name">Valorant</div>
+      <div class="game-tag">Шутер 5v5</div>
+    </div>
+    <div class="game-card">
+      <span class="game-emoji">🏆</span>
+      <div class="game-name">League of Legends</div>
+      <div class="game-tag">MOBA</div>
+    </div>
+    <div class="game-card">
+      <span class="game-emoji">🧱</span>
+      <div class="game-name">Minecraft</div>
+      <div class="game-tag">Песочница</div>
+    </div>
+    <div class="game-card">
+      <span class="game-emoji">🚀</span>
+      <div class="game-name">Fortnite</div>
+      <div class="game-tag">Battle Royale</div>
+    </div>
+    <div class="game-card">
+      <span class="game-emoji">⚔️</span>
+      <div class="game-name">Genshin Impact</div>
+      <div class="game-tag">RPG</div>
+    </div>
+    <div class="game-card">
+      <span class="game-emoji">🕹️</span>
+      <div class="game-name">CS2</div>
+      <div class="game-tag">Шутер</div>
+    </div>
+  </div>
+
+  <h2>Гайды</h2>
+  <div class="guide-list">
+    <a class="guide-item" href="#">
+      <div class="guide-num">01</div>
+      <div>
+        <div class="guide-title">Valorant: как улучшить прицел</div>
+        <div class="guide-sub">Настройки чувствительности и тренировка аима</div>
+      </div>
+    </a>
+    <a class="guide-item" href="#">
+      <div class="guide-num">02</div>
+      <div>
+        <div class="guide-title">LoL: топ-5 персонажей для новичка</div>
+        <div class="guide-sub">Простые чемпионы, с которых стоит начать</div>
+      </div>
+    </a>
+    <a class="guide-item" href="#">
+      <div class="guide-num">03</div>
+      <div>
+        <div class="guide-title">Minecraft: первые 10 минут в мире</div>
+        <div class="guide-sub">Что крафтить и куда идти в первую ночь</div>
+      </div>
+    </a>
+    <a class="guide-item" href="#">
+      <div class="guide-num">04</div>
+      <div>
+        <div class="guide-title">Fortnite: быстрый старт на карте</div>
+        <div class="guide-sub">Где падать и как выжить в первой зоне</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="footer">© ORSTHO GAMES — сделано с неоном и градиентом</div>
+</main>
+
+<a class="to-top" href="#" aria-label="Наверх">↑</a>
+
+</body>
+</html>
