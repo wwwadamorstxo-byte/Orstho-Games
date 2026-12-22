@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#00e5ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ORSTHO GAMES">
+<meta name="mobile-web-app-capable" content="yes">
+<title>ORSTHO GAMES — Игры и гайды</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23ff00cc'/%3E%3Cstop offset='50%25' stop-color='%2300e5ff'/%3E%3Cstop offset='100%25' stop-color='%2300ff9d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23050507'/%3E%3Cpath d='M16 24 H48 C54 24 58 29 58 36 C58 44 52 48 47 48 C43 48 41 45 38 43 H26 C23 45 21 48 17 48 C12 48 6 44 6 36 C6 29 10 24 16 24 Z' stroke='url(%23g)' stroke-width='3' fill='none'/%3E%3Crect x='18' y='31' width='10' height='3' rx='1.5' fill='url(%23g)'/%3E%3Crect x='21.5' y='27.5' width='3' height='10' rx='1.5' fill='url(%23g)'/%3E%3Ccircle cx='44' cy='30' r='2.5' fill='url(%23g)'/%3E%3Ccircle cx='48.5' cy='34.5' r='2.5' fill='url(%23g)'/%3E%3Ccircle cx='44' cy='39' r='2.5' fill='url(%23g)'/%3E%3Ccircle cx='39.5' cy='34.5' r='2.5' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='180' y2='180' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23ff00cc'/%3E%3Cstop offset='50%25' stop-color='%2300e5ff'/%3E%3Cstop offset='100%25' stop-color='%2300ff9d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%23050507'/%3E%3Cpath d='M45 68 H135 C152 68 163 82 163 102 C163 124 147 136 132 136 C121 136 115 128 107 121 H73 C65 128 59 136 48 136 C33 136 17 124 17 102 C17 82 28 68 45 68 Z' stroke='url(%23g)' stroke-width='8' fill='none'/%3E%3Crect x='51' y='87' width='28' height='8' rx='4' fill='url(%23g)'/%3E%3Crect x='61' y='77' width='8' height='28' rx='4' fill='url(%23g)'/%3E%3Ccircle cx='124' cy='84' r='7' fill='url(%23g)'/%3E%3Ccircle cx='136' cy='96' r='7' fill='url(%23g)'/%3E%3Ccircle cx='124' cy='110' r='7' fill='url(%23g)'/%3E%3Ccircle cx='111' cy='96' r='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22ORSTHO%20GAMES%22%2C%22short_name%22%3A%22ORSTHO%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23050507%22%2C%22theme_color%22%3A%22%2300e5ff%22%7D">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;600;700&display=swap');
+  :root{--bg:#050507;--surface:rgba(255,255,255,.045);--surface-2:rgba(255,255,255,.08);--border:rgba(255,255,255,.09);--text:#e8e8f0;--muted:#9aa0b4;--a1:#ff00cc;--a2:#00e5ff;--a3:#00ff9d;--hdr:rgba(5,5,7,.6);--shadow:rgba(0,229,255,.35)}
+  html[data-theme="light"]{--bg:#f4f5fb;--surface:rgba(255,255,255,.75);--surface-2:rgba(255,255,255,.95);--border:rgba(10,10,20,.1);--text:#14141c;--muted:#5b6075;--hdr:rgba(255,255,255,.75);--shadow:rgba(123,47,247,.25)}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;scroll-behavior:smooth}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;position:relative;transition:background .4s ease,color .4s ease}
+  .bg-gradient{position:fixed;inset:-30%;z-index:-1;background:radial-gradient(circle at 20% 20%,var(--a1) 0%,transparent 42%),radial-gradient(circle at 80% 30%,var(--a2) 0%,transparent 42%),radial-gradient(circle at 50% 80%,#7b2ff7 0%,transparent 48%),radial-gradient(circle at 10% 90%,var(--a3) 0%,transparent 38%);filter:blur(90px) saturate(140%);opacity:.55;animation:moveGradient 18s ease-in-out infinite alternate;transition:opacity .4s ease}
+  html[data-theme="light"] .bg-gradient{opacity:.35}
+  @keyframes moveGradient{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-4%,3%) scale(1.08)}100%{transform:translate(4%,-3%) scale(1.03)}}
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:var(--hdr);border-bottom:1px solid var(--border);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;padding-top:calc(12px + env(safe-area-inset-top));transition:background .4s ease,border-color .4s ease}
+  .logo-wrap{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .logo-emblem{width:36px;height:36px;flex-shrink:0;filter:drop-shadow(0 0 8px var(--a2));animation:emblemPulse 2.6s ease-in-out infinite}
+  @keyframes emblemPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  .logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:19px;letter-spacing:2px;text-transform:uppercase;line-height:1;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:logoShine 5s linear infinite}
+  @keyframes logoShine{0%{background-position:0% center}100%{background-position:200% center}}
+  .logo small{display:block;font-family:'Inter',sans-serif;font-weight:600;font-size:7px;letter-spacing:4px;color:var(--muted);margin-top:3px;-webkit-text-fill-color:var(--muted)}
+  .menu-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s ease}
+  .menu-btn:active{transform:scale(.92)}
+  main{padding:22px 18px 80px;max-width:1100px;margin:0 auto}
+  h1{font-family:'Orbitron',sans-serif;font-weight:800;font-size:26px;line-height:1.15;margin-bottom:8px;letter-spacing:1px}
+  h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .subtitle{color:var(--muted);font-size:14px;margin-bottom:26px}
+  h2{font-family:'Orbitron',sans-serif;font-weight:700;font-size:16px;margin:30px 0 14px;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:5px;height:20px;border-radius:3px;background:linear-gradient(180deg,var(--a1),var(--a2));box-shadow:0 0 12px var(--shadow)}
+  .games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .game-card{position:relative;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:transform .3s cubic-bezier(.2,.9,.3,1.2),border-color .3s ease,box-shadow .3s ease;display:flex;flex-direction:column;animation:cardIn .5s ease backwards}
+  .game-card:active{transform:scale(.96)}
+  .game-card:hover{border-color:rgba(0,229,255,.45);box-shadow:0 8px 28px rgba(0,229,255,.15)}
+  @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .game-cover{position:relative;height:96px;display:flex;align-items:center;justify-content:center;font-size:38px;overflow:hidden}
+  .game-cover::before{content:"";position:absolute;inset:0;background:var(--cover-gradient,linear-gradient(135deg,#ff00cc,#00e5ff));opacity:.85;transition:transform .5s ease}
+  .game-card:hover .game-cover::before{transform:scale(1.1)}
+  .game-cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 60%)}
+  .game-cover span{position:relative;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+  .game-body{padding:11px 13px 13px}
+  .game-name{font-weight:700;font-size:14px;margin-bottom:3px}
+  .game-tag{font-size:10px;color:var(--a2);text-transform:uppercase;letter-spacing:.6px}
+  .guide-list{display:flex;flex-direction:column;gap:12px}
+  .guide-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:border-color .25s ease,transform .25s ease,background .25s ease;animation:cardIn .5s ease backwards}
+  .guide-item:active{transform:scale(.98)}
+  .guide-item:hover{border-color:rgba(255,0,204,.45);background:var(--surface-2)}
+  .guide-num{flex-shrink:0;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:800;font-size:13px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#050507}
+  .guide-title{font-weight:600;font-size:14px}
+  .guide-sub{font-size:11px;color:var(--muted);margin-top:2px}
+  .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:48px;padding-bottom:env(safe-area-inset-bottom)}
+  .to-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--a2);font-size:19px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px var(--shadow);cursor:pointer;z-index:40;transition:transform .2s ease}
+  .to-top:active{transform:scale(.9)}
+  .drawer-overlay{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+  .drawer-overlay.open{opacity:1;visibility:visible}
+  .drawer{position:fixed;top:0;right:0;bottom:0;z-index:100;width:min(86vw,340px);background:var(--bg);border-left:1px solid var(--border);box-shadow:-10px 0 40px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 14px;border-bottom:1px solid var(--border)}
+  .drawer-title{font-family:'Orbitron',sans-serif;font-weight:800;font-size:15px;letter-spacing:1px;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .drawer-close{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .drawer-scroll{flex:1;overflow-y:auto;padding:14px 16px 26px;-webkit-overflow-scrolling:touch}
+  .drawer-section{margin-bottom:22px}
+  .drawer-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);margin-bottom:10px}
+  .segmented{display:flex;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:4px}
+  .segmented button{flex:1;padding:9px 6px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;transition:all .25s ease}
+  .segmented button.active{background:linear-gradient(135deg,var(--a1),var(--a2));color:#050507;box-shadow:0 0 14px var(--shadow)}
+  .cat-list{display:flex;flex-direction:column;gap:8px}
+  .cat-btn{display:flex;align-items:center;gap:8px;padding:11px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:all .25s ease;text-align:left}
+  .cat-btn:active{transform:scale(.98)}
+  .cat-btn.active{border-color:rgba(0,229,255,.5);background:var(--surface-2)}
+  .faq-item{border:1px solid var(--border);border-radius:12px;background:var(--surface);margin-bottom:8px;overflow:hidden}
+  .faq-q{padding:12px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .faq-q .arrow{transition:transform .25s ease;color:var(--a2)}
+  .faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+  .faq-a{max-height:0;overflow:hidden;padding:0 14px;font-size:12px;color:var(--muted);line-height:1.55;transition:max-height .3s ease,padding .3s ease}
+  .faq-item.open .faq-a{max-height:260px;padding:0 14px 12px}
+  .modal-overlay{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center}
+  .modal-overlay.active{display:flex}
+  .modal-sheet{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-bottom:none;border-radius:24px 24px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));animation:sheetUp .32s cubic-bezier(.2,.9,.3,1.1);-webkit-overflow-scrolling:touch}
+  @keyframes sheetUp{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .sheet-handle{width:42px;height:4px;border-radius:4px;background:var(--border);margin:0 auto 14px}
+  .sheet-cover{height:130px;border-radius:18px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:54px;position:relative;overflow:hidden}
+  .sheet-cover::before{content:"";position:absolute;inset:0;background:var(--cover-gradient,linear-gradient(135deg,#ff00cc,#00e5ff));opacity:.9}
+  .sheet-cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 60%)}
+  .sheet-cover span{position:relative;z-index:1;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+  .sheet-title{font-family:'Orbitron',sans-serif;font-weight:800;font-size:19px;margin-bottom:6px;letter-spacing:1px}
+  .sheet-tag{font-size:11px;color:var(--a2);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+  .sheet-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+  .sheet-section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:var(--a2);margin-bottom:8px}
+  .sheet-guide{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--border);margin-bottom:8px;cursor:pointer;transition:border-color .2s ease,transform .2s ease}
+  .sheet-guide:active{transform:scale(.98)}
+  .sheet-guide:hover{border-color:rgba(0,229,255,.45)}
+  .sheet-guide-num{flex-shrink:0;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:800;font-size:11px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#050507}
+  .sheet-guide-title{font-size:13px;font-weight:600}
+  .sheet-guide-sub{font-size:11px;color:var(--muted);margin-top:2px}
+  .sheet-close{position:sticky;top:0;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-left:auto;margin-bottom:6px}
+  .guide-article h3{font-family:'Orbitron',sans-serif;font-size:15px;margin:16px 0 8px;color:var(--a2);letter-spacing:.5px}
+  .guide-article p,.guide-article li{font-size:13px;color:var(--text);line-height:1.65;margin-bottom:8px}
+  .guide-article ul{padding-left:18px;margin-bottom:12px}
+  .guide-article li{margin-bottom:6px}
+  @media(max-width:360px){.logo{font-size:16px;letter-spacing:1px}.logo-emblem{width:30px;height:30px}.games-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+</style>
+</head>
+<body>
+<div class="bg-gradient"></div>
+<header>
+  <div class="logo-wrap" id="logoHome">
+    <svg class="logo-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="emblemGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff00cc"/><stop offset="50%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#00ff9d"/></linearGradient></defs>
+      <path d="M16 24 H48 C54 24 58 29 58 36 C58 44 52 48 47 48 C43 48 41 45 38 43 H26 C23 45 21 48 17 48 C12 48 6 44 6 36 C6 29 10 24 16 24 Z" stroke="url(#emblemGrad)" stroke-width="3" fill="rgba(0,229,255,0.06)"/>
+      <rect x="18" y="31" width="10" height="3" rx="1.5" fill="url(#emblemGrad)"/><rect x="21.5" y="27.5" width="3" height="10" rx="1.5" fill="url(#emblemGrad)"/>
+      <circle cx="44" cy="30" r="2.5" fill="url(#emblemGrad)"/><circle cx="48.5" cy="34.5" r="2.5" fill="url(#emblemGrad)"/><circle cx="44" cy="39" r="2.5" fill="url(#emblemGrad)"/><circle cx="39.5" cy="34.5" r="2.5" fill="url(#emblemGrad)"/>
+    </svg>
+    <div class="logo">ORSTHO GAMES<small>NEON GAME HUB</small></div>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+</header>
+<main>
+  <h1>Популярные <span>игры</span> и гайды</h1>
+  <p class="subtitle">Топ проектов этого месяца и короткие руководства, чтобы начать играть сразу.</p>
+  <h2 id="gamesHeading">Популярные игры</h2>
+  <div class="games-grid" id="gamesGrid"></div>
+  <h2>Гайды</h2>
+  <div class="guide-list" id="guideList"></div>
+  <div class="footer">© ORSTHO GAMES — сделано с неоном и градиентом</div>
+</main>
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><div class="drawer-title">НАСТРОЙКИ</div><button class="drawer-close" id="drawerClose">✕</button></div>
+  <div class="drawer-scroll">
+    <div class="drawer-section"><div class="drawer-label">Тема оформления</div>
+      <div class="segmented" id="themeSeg">
+        <button data-theme="dark">🌙 Ночная</button><button data-theme="light">☀️ Дневная</button><button data-theme="system">📱 Системная</button>
+      </div>
+    </div>
+    <div class="drawer-section"><div class="drawer-label">Категория игр</div>
+      <div class="cat-list" id="catList">
+        <button class="cat-btn active" data-cat="all">🌐 Все игры</button>
+        <button class="cat-btn" data-cat="shooter">🎯 Шутеры</button>
+        <button class="cat-btn" data-cat="moba">🏆 MOBA</button>
+        <button class="cat-btn" data-cat="rpg">⚔️ RPG</button>
+        <button class="cat-btn" data-cat="sandbox">🧱 Песочницы</button>
+        <button class="cat-btn" data-cat="battle">🚀 Battle Royale</button>
+      </div>
+    </div>
+    <div class="drawer-section"><div class="drawer-label">FAQ — частые вопросы</div><div id="faqList"></div></div>
+  </div>
+</aside>
+<div class="modal-overlay" id="gameModal"><div class="modal-sheet" id="gameSheet"></div></div>
+<div class="modal-overlay" id="guideModal"><div class="modal-sheet" id="guideSheet"></div></div>
+
+<script>
+const GAMES = [
+  {
+    id:'valorant', name:'Valorant', emoji:'🎯', tag:'Шутер 5v5', cat:'shooter',
+    gradient:'linear-gradient(135deg,#ff4655,#ff9a3c)',
+    desc:'Тактический шутер от Riot Games. Командные бои, уникальные агенты и решающая роль точности.',
+    guides:[
+      {num:'01',title:'Как улучшить прицел',sub:'Чувствительность и тренировка',content:'<h3>Чувствительность</h3><p>Начните с 0.3–0.4 при 800 DPI. Меняйте шагами по 0.05, пока разворот на 180° не станет комфортным.</p><h3>Тренировка</h3><ul><li>10 минут в стрельбище по неподвижным целям</li><li>Держите прицел на уровне головы</li><li>Стреляйте короткими очередями по 2–4 патрона</li></ul>'},
+      {num:'02',title:'Топ-3 агента для новичка',sub:'Простые персонажи для старта',content:'<h3>Jett</h3><p>Мобильность и дым — прощает ошибки позиционирования.</p><h3>Sage</h3><p>Лечение и стена — полезны команде даже без фрагов.</p><h3>Reyna</h3><p>Самоотхил после убийства — простая в понимании.</p>'}
+    ]
+  },
+  {
+    id:'lol', name:'League of Legends', emoji:'🏆', tag:'MOBA', cat:'moba',
+    gradient:'linear-gradient(135deg,#0a1428,#c89b3c)',
+    desc:'Легендарная MOBA 5v5. Более 160 чемпионов, ранкед и киберспорт.',
+    guides:[
+      {num:'01',title:'Топ-5 чемпионов для новичка',sub:'Простые герои для старта',content:'<h3>Garen</h3><p>Простой топ-лейнер без маны.</p><h3>Annie</h3><p>Базовый мидер с понятным комбо.</p><h3>Ashe</h3><p>ADC с контролем и дальним уроном.</p><h3>Lux</h3><p>Саппорт/мидер с дальними скиллами.</p><h3>Master Yi</h3><p>Лесник, который просто бьёт.</p>'},
+      {num:'02',title:'Как начать играть в ранкед',sub:'Первый сезон без стресса',content:'<h3>Минимум 20 чемпионов</h3><p>Играйте 2–3 роли, а не все сразу.</p><h3>Не тильтуйте</h3><p>Мьютите токсичных в начале матча.</p>'}
+    ]
+  },
+  {
+    id:'minecraft', name:'Minecraft', emoji:'🧱', tag:'Песочница', cat:'sandbox',
+    gradient:'linear-gradient(135deg,#3fa34d,#7bd88f)',
+    desc:'Бесконечный мир блоков. Стройте, исследуйте, выживайте.',
+    guides:[
+      {num:'01',title:'Первые 10 минут в мире',sub:'Что крафтить в первую ночь',content:'<h3>Дерево</h3><p>Срубите 3–4 бревна — сделайте верстак и деревянные инструменты.</p><h3>Укрытие</h3><p>До заката выкопайте нору или поставьте блоки вокруг себя.</p><h3>Факелы</h3><p>Уголь + палка — свет отпугивает мобов.</p>'},
+      {num:'02',title:'Как найти алмазы',sub:'Уровни и тактика',content:'<h3>Уровень Y</h3><p>Копайте на высоте −54 (1.18+) или 11 (старые версии).</p><h3>Тактика</h3><p>Туннель 1×2, факелы каждые 8 блоков.</p>'}
+    ]
+  },
+  {
+    id:'fortnite', name:'Fortnite', emoji:'🚀', tag:'Battle Royale', cat:'battle',
+    gradient:'linear-gradient(135deg,#7b2ff7,#f107a3)',
+    desc:'Королевская битва со строительством. 100 игроков, один победитель.',
+    guides:[
+      {num:'01',title:'Быстрый старт на карте',sub:'Куда падать и как выжить',content:'<h3>Выбор точки</h3><p>Падайте вдали от популярных локаций — меньше врагов на старте.</p><h3>Стройка</h3><p>Стена + рампа — базовое укрытие при перестрелке.</p>'}
+    ]
+  },
+  {
+    id:'genshin', name:'Genshin Impact', emoji:'⚔️', tag:'RPG', cat:'rpg',
+    gradient:'linear-gradient(135deg,#00b4d8,#90e0ef)',
+    desc:'Открытый мир Тейвата, элеменльные реакции и десятки персонажей.',
+    guides:[
+      {num:'01',title:'С чего начать новичку',sub:'Первые шаги в Тейвате',content:'<h3>Открывайте карту</h3><p>Сундуки и статуи дают опыт и ресурсы.</p><h3>Не тратьте смолу впустую</h3><p>Лучше на боссов и подземелья для материалов.</p>'}
+    ]
+  },
+  {
+    id:'cs2', name:'CS2', emoji:'🕹️', tag:'Шутер', cat:'shooter',
+    gradient:'linear-gradient(135deg,#f39c12,#e74c3c)',
+    desc:'Обновлённый Counter-Strike с новым движком Source 2.',
+    guides:[
+      {num:'01',title:'Настройки прицела и чувствительности',sub:'Базовый старт в CS2',content:'<h3>Чувствительность</h3><p>400–800 DPI и eDPI 600–1000 — типичный старт.</p><h3>Кроссхейр</h3><p>Небольшой статичный прицел яркого цвета.</p>'}
+    ]
+  },
+  {
+    id:'witcher', name:'Ведьмак 3', emoji:'🐺', tag:'RPG', cat:'rpg',
+    gradient:'linear-gradient(135deg,#2c1810,#8b0000)',
+    desc:'Ролевая игра о Геральте из Ривии. Охота на монстров, выборы и последствия.',
+    guides:[
+      {num:'01',title:'Все концовки и как их получить',sub:'Плохая, хорошая, лучшая',content:'<h3>Ключевые решения</h3><p>Финал зависит от отношений с Цири: поддержка, посещение её воспоминаний и решение по Нильфгаарду.</p><h3>Совет</h3><p>Не торопитесь в финальных квестах — сохраняйтесь перед диалогами.</p>'},
+      {num:'02',title:'Как собрать хорошую экипировку',sub:'Ведьмачьи школы и руны',content:'<h3>Школы</h3><p>Кот — крит и урон, Медведь — выживаемость, Волк — универсал.</p><h3>Руны</h3><p>Ищите камни и крафтите руны у кузнецов.</p>'}
+    ]
+  }
+];
+
+const FAQ = [
+  {q:'Как добавить сайт на главный экран iPhone?',a:'Откройте сайт в Safari → кнопка «Поделиться» (квадрат со стрелкой) → «На экран «Домой»».'},
+  {q:'Почему тема не меняется автоматически?',a:'Выберите режим «Системная» в настройках — сайт подстроится под тему устройства.'},
+  {q:'Где найти гайды?',a:'Нажмите на карточку игры — откроются доступные руководства. Также все гайды собраны в разделе «Гайды» ниже.'},
+  {q:'Как сменить категорию игр?',a:'Откройте боковую панель (☰) и выберите нужную категорию в разделе «Категория игр».'}
+];
+
+let currentCat = 'all';
+
+function renderGames() {
+  const grid = document.getElementById('gamesGrid');
+  const heading = document.getElementById('gamesHeading');
+  const filtered = currentCat === 'all' ? GAMES : GAMES.filter(g => g.cat === currentCat);
+  heading.textContent = currentCat === 'all' ? 'Популярные игры' : 'Категория: ' + document.querySelector('.cat-btn.active').textContent.trim();
+  grid.innerHTML = filtered.map((g, i) => `
+    <div class="game-card" data-id="${g.id}" style="animation-delay:${i * 0.05}s">
+      <div class="game-cover" style="--cover-gradient:${g.gradient}"><span>${g.emoji}</span></div>
+      <div class="game-body"><div class="game-name">${g.name}</div><div class="game-tag">${g.tag}</div></div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.game-card').forEach(card => {
+    card.addEventListener('click', () => openGameModal(card.dataset.id));
+  });
+}
+
+function renderAllGuides() {
+  const list = document.getElementById('guideList');
+  let items = [];
+  GAMES.forEach(g => g.guides.forEach(gd => items.push({...gd, game: g.name, emoji: g.emoji})));
+  list.innerHTML = items.map((g, i) => `
+    <div class="guide-item" data-game="${g.game}" data-title="${g.title}" style="animation-delay:${i * 0.04}s">
+      <div class="guide-num">${g.num}</div>
+      <div><div class="guide-title">${g.emoji} ${g.game}: ${g.title}</div><div class="guide-sub">${g.sub}</div></div>
+    </div>
+  `).join('');
+  list.querySelectorAll('.guide-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const game = GAMES.find(g => g.name === item.dataset.game);
+      const guide = game.guides.find(g => g.title === item.dataset.title);
+      openGuideModal(guide);
+    });
+  });
+}
+
+function openGameModal(id) {
+  const g = GAMES.find(x => x.id === id);
+  const sheet = document.getElementById('gameSheet');
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <button class="sheet-close" onclick="closeModals()">✕</button>
+    <div class="sheet-cover" style="--cover-gradient:${g.gradient}"><span>${g.emoji}</span></div>
+    <div class="sheet-title">${g.name}</div>
+    <div class="sheet-tag">${g.tag}</div>
+    <div class="sheet-desc">${g.desc}</div>
+    <div class="sheet-section-label">Гайды</div>
+    ${g.guides.map(gd => `
+      <div class="sheet-guide" data-num="${gd.num}">
+        <div class="sheet-guide-num">${gd.num}</div>
+        <div><div class="sheet-guide-title">${gd.title}</div><div class="sheet-guide-sub">${gd.sub}</div></div>
+      </div>
+    `).join('')}
+  `;
+  document.getElementById('gameModal').classList.add('active');
+  sheet.querySelectorAll('.sheet-guide').forEach(el => {
+    el.addEventListener('click', () => {
+      const gd = g.guides.find(x => x.num === el.dataset.num);
+      closeModals();
+      setTimeout(() => openGuideModal(gd), 200);
+    });
+  });
+}
+
+function openGuideModal(guide) {
+  const sheet = document.getElementById('guideSheet');
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <button class="sheet-close" onclick="closeModals()">✕</button>
+    <div class="sheet-title">${guide.title}</div>
+    <div class="sheet-tag">${guide.sub}</div>
+    <div class="guide-article">${guide.content}</div>
+  `;
+  document.getElementById('guideModal').classList.add('active');
+}
+
+function closeModals() {
+  document.getElementById('gameModal').classList.remove('active');
+  document.getElementById('guideModal').classList.remove('active');
+}
+
+function renderFaq() {
+  const list = document.getElementById('faqList');
+  list.innerHTML = FAQ.map(f => `
+    <div class="faq-item">
+      <div class="faq-q">${f.q}<span class="arrow">▾</span></div>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('');
+  list.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+  });
+}
+
+// Drawer
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('drawerOverlay');
+document.getElementById('menuBtn').addEventListener('click', () => {
+  drawer.classList.add('open');
+  overlay.classList.add('open');
+});
+document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+function closeDrawer() {
+  drawer.classList.remove('open');
+  overlay.classList.remove('open');
+}
+
+// Swipe to close drawer
+let touchStartX = 0;
+drawer.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+drawer.addEventListener('touchend', e => {
+  if (e.changedTouches[0].clientX - touchStartX > 60) closeDrawer();
+}, {passive:true});
+
+// Theme
+const themeSeg = document.getElementById('themeSeg');
+function applyTheme(theme) {
+  const root = document.documentElement;
+  if (theme === 'system') {
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    root.setAttribute('data-theme', prefersLight ? 'light' : 'dark');
+  } else {
+    root.setAttribute('data-theme', theme);
+  }
+  localStorage.setItem('orstho-theme', theme);
+  themeSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
+}
+themeSeg.querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+});
+window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+  if (localStorage.getItem('orstho-theme') === 'system') applyTheme('system');
+});
+applyTheme(localStorage.getItem('orstho-theme') || 'dark');
+
+// Categories
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    renderGames();
+    closeDrawer();
+  });
+});
+
+// To top
+document.getElementById('toTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+// Logo home
+document.getElementById('logoHome').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+// Close modals on overlay click
+document.getElementById('gameModal').addEventListener('click', e => { if (e.target.id === 'gameModal') closeModals(); });
+document.getElementById('guideModal').addEventListener('click', e => { if (e.target.id === 'guideModal') closeModals(); });
+
+renderGames();
+renderAllGuides();
+renderFaq();
+</script>
+</body>
+</html>
