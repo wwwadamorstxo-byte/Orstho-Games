@@ -288,26 +288,23 @@
   </div>
 </div>
 
-<!-- Скрытый аудио-плеер для MP3 -->
 <audio id="bgAudio" loop preload="none"></audio>
 
-<!-- Скрытый контейнер YouTube API -->
 <div id="ytPlayer" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"></div>
 
-<script src="data.js?v=19"></script>
+<script src="data.js?v=20"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-/* ===== ДАННЫЕ ДЛЯ ИГР ===== */
 const BUILTIN_EXTRA = {
   cyberpunk2077: {
     theme: { t1:'#fcee0a', t2:'#00f0ff', t3:'#ff003c', t4:'#7a00ff' },
     bodyClass: 'theme-cyberpunk',
     musicType: 'youtube',
-    ytVideoId: 'UnA7tepsc7s',
+    ytVideoId: '8X2kIfS6fb8',
     trackTitle: 'Hyper — Spoiler',
     trackSub: 'Cyberpunk 2077 (официальный трейлер)',
-    trailerVideoId: 'UnA7tepsc7s',
-    trailerTitle: 'Cyberpunk 2077 — Официальный релизный трейлер'
+    trailerVideoId: '8X2kIfS6fb8',
+    trailerTitle: 'Cyberpunk 2077 — Официальный кинематографичный трейлер (Hyper — Spoiler)'
   },
   witcher3: {
     theme: { t1:'#8b0000', t2:'#c89b3c', t3:'#2e4a3b', t4:'#4a1c10' },
@@ -316,8 +313,8 @@ const BUILTIN_EXTRA = {
     ytVideoId: 'bLRzzFv2CDE',
     trackTitle: 'The Wolven Storm (Песня Присциллы)',
     trackSub: 'Ведьмак 3: Дикая Охота',
-    trailerVideoId: 'hBoCRYX6Vq0',
-    trailerTitle: 'The Witcher 3: Wild Hunt — Launch Trailer «Go Your Way»'
+    trailerVideoId: 'c0i88t0Kacs',
+    trailerTitle: 'The Witcher 3 — Кинематографичный трейлер «The Trail»'
   }
 };
 
@@ -338,7 +335,6 @@ const mpVolume = document.getElementById('mpVolume');
 const mpSeek = document.getElementById('mpSeek');
 const mpTimeCur = document.getElementById('mpTimeCur');
 const mpTimeDur = document.getElementById('mpTimeDur');
-const bgAudio = document.getElementById('bgAudio');
 
 const savedTheme = localStorage.getItem('orstho-theme') || 'dark';
 document.documentElement.setAttribute('data-theme', savedTheme);
@@ -374,7 +370,7 @@ function updateProgress(cur, dur) {
   mpTimeDur.textContent = formatTime(dur || 0);
 }
 
-/* ===== ПЕРЕТАСКИВАНИЕ ПЛЕЕРА ===== */
+/* ПЕРЕТАСКИВАНИЕ ПЛЕЕРА */
 (function makeDraggable() {
   let dragging = false;
   let startX = 0, startY = 0, startLeft = 0, startTop = 0;
@@ -456,7 +452,7 @@ if (!game) {
     }
   }
 
-  /* ===== МУЗЫКА (YouTube) ===== */
+  /* МУЗЫКА (YouTube) */
   if (extra && extra.trackTitle) {
     player.classList.add('visible');
     mpTitle.textContent = extra.trackTitle;
@@ -583,7 +579,6 @@ if (!game) {
     });
   }
 
-  /* ===== РЕНДЕР СТРАНИЦЫ ===== */
   const trailerId = extra?.trailerVideoId || null;
   const trailerTitle = extra?.trailerTitle || '';
 
