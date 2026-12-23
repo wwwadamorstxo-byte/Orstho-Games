@@ -194,4 +194,156 @@ window.GAMES_DATA = [
       {num:'01', title:'С чего начать', sub:'Первые шаги', content:'<h3>Изучите город</h3><p>Исследуйте Найт-Сити и выполняйте побочные задания.</p>'}
     ]
   }
+  },
+  {
+    id:'god_of_war', name:'God of War (2018)', tag:'Action-Adventure', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#c89b3c)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/header.jpg',
+    desc:'Кратос и Атрей в мире скандинавских мифов. Одна из лучших игр поколения.',
+    facts:'Metacritic: 94/100. Игра года 2018 по версии многих изданий.',
+    guides:[
+      {num:'01', title:'Боевая система', sub:'Как побеждать врагов', content:'<h3>Топор Левиафана</h3><p>Используйте метание топора и возврат для комбо.</p>'},
+      {num:'02', title:'Все валькирии', sub:'Как победить боссов', content:'<h3>Подготовка</h3><p>Прокачайте броню и оружие перед боем.</p>'}
+    ]
+  },
+  {
+    id:'ghost_of_tsushima', name:'Ghost of Tsushima', tag:'Action-Adventure', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#e63946)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/header.jpg',
+    desc:'Самурайская история о мести и чести на острове Цусима.',
+    facts:'Metacritic: 83/100. Одна из самых красивых игр.',
+    guides:[
+      {num:'01', title:'Стили боя', sub:'Как выбрать стойку', content:'<h3>Стойки</h3><p>Переключайте стойки под тип врага.</p>'}
+    ]
+  },
+  {
+    id:'horizon_zero', name:'Horizon Zero Dawn', tag:'Action RPG', cat:'rpg',
+    gradient:'linear-gradient(135deg,#1a1a2e,#00b4d8)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/1151640/header.jpg',
+    desc:'Постапокалиптический мир с динозаврами-машинами и охотой.',
+    facts:'Metacritic: 89/100.',
+    guides:[
+      {num:'01', title:'Охота на машины', sub:'Слабости врагов', content:'<h3>Сканируйте</h3><p>Изучайте слабые места машин перед боем.</p>'}
+    ]
+  },
+  {
+    id:'spider_man', name:'Marvel\'s Spider-Man', tag:'Action', cat:'action',
+    gradient:'linear-gradient(135deg,#c9082a,#1a1a2e)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/header.jpg',
+    desc:'Человек-паук в Нью-Йорке с свободным перемещением.',
+    facts:'Metacritic: 87/100.',
+    guides:[
+      {num:'01', title:'Перемещение по городу', sub:'Как летать быстрее', content:'<h3>Паутина</h3><p>Используйте паутину для разгона и трюков.</p>'}
+    ]
+  },
+  {
+    id:'sekiro', name:'Sekiro: Shadows Die Twice', tag:'Action', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#4a4a4a)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/814380/header.jpg',
+    desc:'Сложный экшен о самурае-синоби. Игра года 2019.',
+    facts:'Metacritic: 90/100. Игра года 2019.',
+    guides:[
+      {num:'01', title:'Парирование', sub:'Как побеждать боссов', content:'<h3>Тайминг</h3><p>Парируйте атаки в последний момент.</p>'}
+    ]
+  },
+  {
+    id:'resident_evil_4', name:'Resident Evil 4 Remake', tag:'Horror', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#8b0000)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg',
+    desc:'Ремейк классического хоррора с Леоном Кеннеди.',
+    facts:'Metacritic: 93/100.',
+    guides:[
+      {num:'01', title:'Выживание', sub:'Экономия патронов', content:'<h3>Точность</h3><p>Стреляйте по головам и используйте окружение.</p>'}
+    ]
+  },
+  {
+    id:'death_stranding', name:'Death Stranding', tag:'Action', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#00e5ff)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/1190460/header.jpg',
+    desc:'Уникальная игра Хидео Кодзимы о доставке грузов в постапокалипсисе.',
+    facts:'Metacritic: 82/100.',
+    guides:[
+      {num:'01', title:'Как играть', sub:'Советы по доставке', content:'<h3>Баланс груза</h3><p>Следите за весом и равновесием.</p>'}
+    ]
+  },
+  {
+    id:'hollow_knight', name:'Hollow Knight', tag:'Metroidvania', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#00b4d8)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg',
+    desc:'Атмосферный платформер-метроидвания с глубоким миром.',
+    facts:'Metacritic: 90/100.',
+    guides:[
+      {num:'01', title:'С чего начать', sub:'Карта и боссы', content:'<h3>Исследуйте</h3><p>Изучайте каждый угол и собирайте амулеты.</p>'}
+    ]
+  },
+  {
+    id:'celeste', name:'Celeste', tag:'Платформер', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#ff00cc)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/504230/header.jpg',
+    desc:'Сложный и трогательный платформер о восхождении на гору.',
+    facts:'Metacritic: 92/100.',
+    guides:[
+      {num:'01', title:'Как проходить уровни', sub:'Советы', content:'<h3>Терпение</h3><p>Каждый уровень требует точности и практики.</p>'}
+    ]
+  },
+  {
+    id:'journey', name:'Journey', tag:'Adventure', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#c89b3c)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/638230/header.jpg',
+    desc:'Короткое путешествие по пустыне с уникальной атмосферой.',
+    facts:'Metacritic: 92/100.',
+    guides:[
+      {num:'01', title:'Как играть', sub:'Советы', content:'<h3>Исследуйте</h3><p>Наслаждайтесь путешествием и музыкой.</p>'}
+    ]
+  },
+  {
+    id:'inside', name:'INSIDE', tag:'Puzzle', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#4a4a4a)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/304430/header.jpg',
+    desc:'Мрачная головоломка-платформер с уникальной атмосферой.',
+    facts:'Metacritic: 91/100.',
+    guides:[
+      {num:'01', title:'Прохождение', sub:'Советы', content:'<h3>Внимательность</h3><p>Наблюдайте за окружением и NPC.</p>'}
+    ]
+  },
+  {
+    id:'ori', name:'Ori and the Blind Forest', tag:'Metroidvania', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#00e5ff)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/261570/header.jpg',
+    desc:'Красивый платформер с эмоциональной историей.',
+    facts:'Metacritic: 88/100.',
+    guides:[
+      {num:'01', title:'Советы', sub:'Как проходить', content:'<h3>Способности</h3><p>Используйте новые способности для исследования.</p>'}
+    ]
+  },
+  {
+    id:'slay_spire', name:'Slay the Spire', tag:'Roguelike', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#7b2ff7)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/646570/header.jpg',
+    desc:'Карточная roguelike-игра с глубокой стратегией.',
+    facts:'Metacritic: 89/100.',
+    guides:[
+      {num:'01', title:'Стратегия', sub:'Как собрать колоду', content:'<h3>Баланс</h3><p>Собирайте карты для атаки и защиты.</p>'}
+    ]
+  },
+  {
+    id:'hades', name:'Hades', tag:'Roguelike', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#e63946)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg',
+    desc:'Roguelike о Загрее, сыне Аида, с отличным сюжетом и боем.',
+    facts:'Metacritic: 93/100.',
+    guides:[
+      {num:'01', title:'Билды', sub:'Как собирать оружие', content:'<h3>Комбинации</h3><p>Экспериментируйте с оружием и благословениями.</p>'}
+    ]
+  },
+  {
+    id:'stardew_valley', name:'Stardew Valley', tag:'Simulation', cat:'action',
+    gradient:'linear-gradient(135deg,#3fa34d,#7bd88f)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg',
+    desc:'Симулятор фермы с уютной атмосферой и множеством занятий.',
+    facts:'Metacritic: 89/100.',
+    guides:[
+      {num:'01', title:'С чего начать', sub:'Первые дни на ферме', content:'<h3>Посадите семена</h3><p>Начните с простых культур и ухаживайте за ними.</p>'}
+    ]
+  }
 ];
