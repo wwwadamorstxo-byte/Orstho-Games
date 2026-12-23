@@ -27,7 +27,7 @@
     transition:background .5s ease,color .4s ease;
   }
 
-  /* ПЛАВНЫЙ РАСПЛЫВАЮЩИЙСЯ ГРАДИЕНТ (2 СЛОЯ) */
+  /* ПЛАВНЫЙ БЫСТРЫЙ РАСПЛЫВАЮЩИЙСЯ ГРАДИЕНТ */
   .bg-gradient{
     position:fixed;inset:-45%;z-index:-1;
     background:
@@ -35,9 +35,9 @@
       radial-gradient(circle at 82% 28%, var(--t2) 0%, transparent 46%),
       radial-gradient(circle at 50% 82%, var(--t3) 0%, transparent 50%),
       radial-gradient(circle at 12% 88%, var(--t4) 0%, transparent 42%);
-    filter:blur(100px) saturate(170%);
+    filter:blur(100px) saturate(175%);
     opacity:.7;
-    animation:gradientSpread 10s ease-in-out infinite alternate;
+    animation:gradientSpread 8s ease-in-out infinite alternate;
     transition:opacity .5s ease;
     will-change:transform,filter;
   }
@@ -50,7 +50,7 @@
     filter:blur(85px) saturate(190%);
     mix-blend-mode:screen;
     opacity:.65;
-    animation:gradientCounter 8s ease-in-out infinite alternate;
+    animation:gradientCounter 6s ease-in-out infinite alternate;
     will-change:transform;
   }
   html[data-theme="light"] .bg-gradient{opacity:.45}
@@ -58,45 +58,41 @@
 
   @keyframes gradientSpread{
     0%   {transform:translate3d(0,0,0) scale(1) rotate(0deg);}
-    50%  {transform:translate3d(-4%,3%,0) scale(1.1) rotate(2deg);}
-    100% {transform:translate3d(4%,-3%,0) scale(1.05) rotate(-2deg);}
+    50%  {transform:translate3d(-4%,3%,0) scale(1.12) rotate(2deg);}
+    100% {transform:translate3d(4%,-3%,0) scale(1.06) rotate(-2deg);}
   }
   @keyframes gradientCounter{
     0%   {transform:translate3d(0,0,0) scale(1) rotate(0deg);}
-    50%  {transform:translate3d(5%,-4%,0) scale(1.14) rotate(-3deg);}
+    50%  {transform:translate3d(5%,-4%,0) scale(1.15) rotate(-3deg);}
     100% {transform:translate3d(-5%,4%,0) scale(1.08) rotate(2deg);}
   }
 
-  /* КИБЕРПАНК: БЫСТРЕЕ + ЭНЕРГИЧНОЕ ПЕРЕЛИВАНИЕ ОТТЕНКОВ БЕЗ РЫВКОВ */
+  /* КИБЕРПАНК: БЫСТРЕЕ И ЭНЕРГИЧНЕЕ */
   @keyframes cyberPulse{
     0%,100%{filter:blur(95px) saturate(190%) hue-rotate(0deg);}
-    33%    {filter:blur(95px) saturate(230%) hue-rotate(18deg);}
-    66%    {filter:blur(95px) saturate(210%) hue-rotate(-15deg);}
-  }
-  @keyframes cyberGlow{
-    0%,100%{opacity:.6;}
-    50%    {opacity:.85;}
+    33%    {filter:blur(95px) saturate(235%) hue-rotate(18deg);}
+    66%    {filter:blur(95px) saturate(215%) hue-rotate(-15deg);}
   }
   body.theme-cyberpunk .bg-gradient{
-    animation:gradientSpread 6s ease-in-out infinite alternate, cyberPulse 4s ease-in-out infinite;
+    animation:gradientSpread 5.5s ease-in-out infinite alternate, cyberPulse 3.8s ease-in-out infinite;
   }
   body.theme-cyberpunk .bg-gradient::after{
-    animation:gradientCounter 4.8s ease-in-out infinite alternate, cyberGlow 3.2s ease-in-out infinite;
+    animation:gradientCounter 4.2s ease-in-out infinite alternate;
   }
 
   /* ВЕДЬМАК: ПЛАВНОЕ ТЁПЛОЕ МЕРЦАНИЕ */
   @keyframes witcherGlow{
     0%,100%{opacity:.68;}
-    50%    {opacity:.84;}
+    50%    {opacity:.85;}
   }
   body.theme-witcher .bg-gradient{
-    animation:gradientSpread 9s ease-in-out infinite alternate, witcherGlow 4.5s ease-in-out infinite;
+    animation:gradientSpread 8.5s ease-in-out infinite alternate, witcherGlow 4.5s ease-in-out infinite;
   }
   body.theme-witcher .bg-gradient::after{
-    animation:gradientCounter 7s ease-in-out infinite alternate;
+    animation:gradientCounter 6.5s ease-in-out infinite alternate;
   }
 
-  /* ПЛАВАЮЩИЕ НЕОНОВЫЕ ЧАСТИЦЫ ДЛЯ КИБЕРПАНКА */
+  /* ПЛАВАЮЩИЕ ЧАСТИЦЫ ДЛЯ КИБЕРПАНКА */
   .particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .5s ease}
   body.theme-cyberpunk .particles{opacity:1}
   .particle{
@@ -133,21 +129,62 @@
   }
   .back-btn:hover{border-color:var(--a2);box-shadow:0 0 14px var(--shadow)}
 
-  main{padding:22px 18px 80px;max-width:1000px;margin:0 auto}
+  main{padding:22px 18px 140px;max-width:1000px;margin:0 auto}
 
-  /* КНОПКА ЗВУКА */
-  .sound-toggle{
-    position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));right:20px;z-index:100;
-    display:none;align-items:center;gap:8px;
-    padding:12px 18px;border-radius:50px;
-    background:var(--surface-2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-    border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:600;
-    cursor:pointer;transition:all .25s ease;
-    box-shadow:0 4px 20px rgba(0,0,0,.35);
+  /* ===== НОВЫЙ МУЗЫКАЛЬНЫЙ ПЛЕЕР ===== */
+  .music-player{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));
+    z-index:120;width:min(92vw,460px);display:none;align-items:center;gap:12px;
+    padding:10px 14px;border-radius:18px;
+    background:rgba(10,10,16,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 8px 32px rgba(0,0,0,.55), 0 0 24px var(--shadow);
+    animation:playerIn .35s ease;
   }
-  .sound-toggle.visible{display:flex}
-  .sound-toggle:hover{border-color:var(--a2);box-shadow:0 0 24px var(--shadow);transform:scale(1.05)}
-  .sound-toggle .icon{font-size:16px}
+  .music-player.visible{display:flex}
+  @keyframes playerIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+
+  .mp-cover{
+    width:42px;height:42px;border-radius:12px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--t1),var(--t2));
+    color:#050507;font-size:18px;font-weight:900;
+    box-shadow:0 0 16px var(--shadow);
+  }
+  .mp-info{flex:1;min-width:0}
+  .mp-title{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+  .mp-sub{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+
+  /* Эквалайзер */
+  .mp-eq{display:flex;align-items:flex-end;gap:3px;height:20px;flex-shrink:0}
+  .mp-eq span{
+    width:3px;height:5px;border-radius:2px;background:var(--a2);
+    animation:eqBounce .9s ease-in-out infinite;
+    animation-play-state:paused;opacity:.45;
+  }
+  .music-player.playing .mp-eq span{animation-play-state:running;opacity:1}
+  .mp-eq span:nth-child(1){animation-delay:0s}
+  .mp-eq span:nth-child(2){animation-delay:.15s}
+  .mp-eq span:nth-child(3){animation-delay:.3s}
+  .mp-eq span:nth-child(4){animation-delay:.45s}
+  @keyframes eqBounce{
+    0%,100%{height:5px}
+    50%{height:18px}
+  }
+
+  .mp-btn{
+    width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.08);color:#fff;font-size:16px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    transition:all .2s ease;
+  }
+  .mp-btn:hover{border-color:var(--a2);box-shadow:0 0 14px var(--shadow);transform:scale(1.06)}
+  .mp-btn.play{background:linear-gradient(135deg,var(--t1),var(--t2));color:#050507;border:none}
+
+  .mp-volume-wrap{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .mp-volume{
+    width:60px;accent-color:var(--a2);cursor:pointer;
+  }
 
   .game-hero{height:240px;border-radius:20px;position:relative;overflow:hidden;margin-bottom:18px;border:1px solid var(--border)}
   .game-hero::before{content:"";position:absolute;inset:0;background:var(--cover-gradient);opacity:.85}
@@ -208,6 +245,10 @@
   .guide-article ul{padding-left:20px}
 
   .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:48px;padding-bottom:env(safe-area-inset-bottom)}
+
+  @media(max-width:520px){
+    .mp-volume-wrap{display:none}
+  }
 </style>
 </head>
 <body>
@@ -220,28 +261,39 @@
 </header>
 <main id="content"></main>
 
-<!-- КНОПКА УПРАВЛЕНИЯ ЗВУКОМ -->
-<button class="sound-toggle" id="soundToggle">
-  <span class="icon" id="soundIcon">🔇</span>
-  <span id="soundLabel">Включить звук</span>
-</button>
+<!-- ===== ПЛЕЕР ===== -->
+<div class="music-player" id="musicPlayer">
+  <div class="mp-cover" id="mpCover">🎵</div>
+  <div class="mp-info">
+    <div class="mp-title" id="mpTitle">Трек</div>
+    <div class="mp-sub" id="mpSub">Саундтрек</div>
+  </div>
+  <div class="mp-eq"><span></span><span></span><span></span><span></span></div>
+  <button class="mp-btn play" id="mpPlay" title="Play/Pause">▶</button>
+  <div class="mp-volume-wrap">
+    <button class="mp-btn" id="mpMute" title="Звук">🔊</button>
+    <input type="range" class="mp-volume" id="mpVolume" min="0" max="100" value="60">
+  </div>
+</div>
 
-<!-- СКРЫТЫЙ АУДИО-ПЛЕЕР ДЛЯ ВЕДЬМАКА -->
-<audio id="bgMusic" loop preload="none"></audio>
+<!-- Скрытый аудио-плеер для Ведьмака -->
+<audio id="bgAudio" loop preload="none"></audio>
 
-<!-- СКРЫТЫЙ ПЛЕЕР YOUTUBE ДЛЯ КИБЕРПАНКА (Hyper — Spoiler) -->
-<iframe id="cyberMusicFrame" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"
-  src="https://www.youtube.com/embed/LembH8b0Z1U?enablejsapi=1&autoplay=0&loop=1&playlist=LembH8b0Z1U&controls=0&playsinline=1&rel=0&modestbranding=1"
-  allow="autoplay; encrypted-media" frameborder="0"></iframe>
+<!-- Скрытый контейнер YouTube API для Киберпанка -->
+<div id="ytPlayer" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"></div>
 
-<script src="data.js?v=14"></script>
+<script src="data.js?v=15"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
-/* ===== ВСТРОЕННЫЕ ТЕМЫ, МУЗЫКА, ВИДЕО И АНИМАЦИИ ДЛЯ ИГР ===== */
+/* ===== ВСТРОЕННЫЕ ДАННЫЕ ДЛЯ ИГР ===== */
 const BUILTIN_EXTRA = {
   cyberpunk2077: {
     theme: { t1:'#fcee0a', t2:'#00f0ff', t3:'#ff003c', t4:'#7a00ff' },
     bodyClass: 'theme-cyberpunk',
-    useYTCyber: true,
+    musicType: 'youtube',
+    ytVideoId: 'LembH8b0Z1U', // Cyberpunk 2077 E3 2018 Trailer — Hyper «Spoiler»
+    trackTitle: 'Hyper — Spoiler',
+    trackSub: 'Cyberpunk 2077 (из трейлера E3 2018)',
     videos: [
       { title:'Cyberpunk 2077 — Официальный трейлер', url:'https://www.youtube.com/embed/8X2kIfS6fb8' },
       { title:'Cyberpunk 2077 — E3 2018 трейлер (Hyper — Spoiler)', url:'https://www.youtube.com/embed/LembH8b0Z1U' },
@@ -251,8 +303,10 @@ const BUILTIN_EXTRA = {
   witcher3: {
     theme: { t1:'#8b0000', t2:'#c89b3c', t3:'#2e4a3b', t4:'#4a1c10' },
     bodyClass: 'theme-witcher',
-    // «The Trail» — официальная тема трейлера Ведьмак 3 с женским вокалом
+    musicType: 'audio',
     musicUrl: 'https://wpc.4d7d.edgecastcdn.net/004D7D/media/THE%20WITCHER%203/Music/the_witcher_3_wild_hunt_the_trail_trailer_music.mp3',
+    trackTitle: 'Marcin Przybyłowicz — The Trail',
+    trackSub: 'Ведьмак 3: Дикая Охота (трейлер)',
     videos: [
       { title:'The Witcher 3 — Кинематографичный трейлер «The Trail»', url:'https://www.youtube.com/embed/c0i88t0Kacs' },
       { title:'The Witcher 3 — Sword of Destiny', url:'https://www.youtube.com/embed/Yh05x7g0v4E' },
@@ -266,47 +320,35 @@ const params = new URLSearchParams(location.search);
 const id = params.get('id');
 const game = GAMES.find(g => g.id === id);
 const content = document.getElementById('content');
-const soundToggle = document.getElementById('soundToggle');
-const soundIcon = document.getElementById('soundIcon');
-const soundLabel = document.getElementById('soundLabel');
-const bgMusic = document.getElementById('bgMusic');
 const particlesBox = document.getElementById('particles');
-const cyberFrame = document.getElementById('cyberMusicFrame');
+
+const player = document.getElementById('musicPlayer');
+const mpTitle = document.getElementById('mpTitle');
+const mpSub = document.getElementById('mpSub');
+const mpCover = document.getElementById('mpCover');
+const mpPlay = document.getElementById('mpPlay');
+const mpMute = document.getElementById('mpMute');
+const mpVolume = document.getElementById('mpVolume');
+const bgAudio = document.getElementById('bgAudio');
 
 const savedTheme = localStorage.getItem('orstho-theme') || 'dark';
 document.documentElement.setAttribute('data-theme', savedTheme);
 
-let audioMode = null; // 'audio' | 'youtube'
-let ytPlaying = false;
+let ytPlayerObj = null;
+let ytReady = false;
+let isPlaying = false;
+let isMuted = false;
+let currentMode = null;
 
-function sendYTCommand(func, args = '') {
-  if (cyberFrame && cyberFrame.contentWindow) {
-    cyberFrame.contentWindow.postMessage(JSON.stringify({event:'command', func:func, args:args}), '*');
-  }
+function setPlayingUI(playing) {
+  isPlaying = playing;
+  player.classList.toggle('playing', playing);
+  mpPlay.textContent = playing ? '⏸' : '▶';
 }
 
-function updateSoundUI(isPlaying) {
-  if (isPlaying) {
-    soundIcon.textContent = '🔊';
-    soundLabel.textContent = 'Выключить звук';
-  } else {
-    soundIcon.textContent = '🔇';
-    soundLabel.textContent = 'Включить звук';
-  }
-}
-
-function startCyberMusic() {
-  sendYTCommand('unMute');
-  sendYTCommand('setVolume', '[55]');
-  sendYTCommand('playVideo');
-  ytPlaying = true;
-  updateSoundUI(true);
-}
-
-function stopCyberMusic() {
-  sendYTCommand('pauseVideo');
-  ytPlaying = false;
-  updateSoundUI(false);
+function setMuteUI(muted) {
+  isMuted = muted;
+  mpMute.textContent = muted ? '🔇' : '🔊';
 }
 
 if (!game) {
@@ -314,13 +356,12 @@ if (!game) {
     <a class="back-btn" href="index.html">← На главную</a>
     <div class="info-box"><strong>Игра не найдена.</strong> Вернитесь на главную.</div>
   `;
-  soundToggle.style.display = 'none';
-  if (cyberFrame) cyberFrame.remove();
 } else {
-  if (BUILTIN_EXTRA[game.id]) {
-    if (!game.theme) game.theme = BUILTIN_EXTRA[game.id].theme;
-    if (!game.videos) game.videos = BUILTIN_EXTRA[game.id].videos;
-    if (BUILTIN_EXTRA[game.id].bodyClass) document.body.classList.add(BUILTIN_EXTRA[game.id].bodyClass);
+  const extra = BUILTIN_EXTRA[game.id];
+  if (extra) {
+    if (!game.theme) game.theme = extra.theme;
+    if (!game.videos) game.videos = extra.videos;
+    if (extra.bodyClass) document.body.classList.add(extra.bodyClass);
   }
 
   document.title = game.name + ' — ORSTHO GAMES';
@@ -333,7 +374,6 @@ if (!game) {
     if (game.theme.t4) rs.setProperty('--t4', game.theme.t4);
   }
 
-  /* ===== ЧАСТИЦЫ ДЛЯ КИБЕРПАНКА ===== */
   if (game.id === 'cyberpunk2077') {
     for (let i = 0; i < 28; i++) {
       const p = document.createElement('div');
@@ -347,52 +387,34 @@ if (!game) {
   }
 
   /* ===== МУЗЫКА ===== */
-  const extra = BUILTIN_EXTRA[game.id];
-  if (extra) {
-    soundToggle.classList.add('visible');
+  if (extra && extra.trackTitle) {
+    player.classList.add('visible');
+    mpTitle.textContent = extra.trackTitle;
+    mpSub.textContent = extra.trackSub;
+    mpCover.textContent = game.id === 'cyberpunk2077' ? '⚡' : '🐺';
+    currentMode = extra.musicType;
 
-    if (extra.useYTCyber) {
-      // Киберпанк: Hyper — Spoiler через YouTube
-      if (cyberFrame) cyberFrame.style.display = 'block';
-      audioMode = 'youtube';
+    if (extra.musicType === 'audio') {
+      bgAudio.src = extra.musicUrl;
+      bgAudio.volume = 0.6;
 
-      // Пытаемся запустить после загрузки iframe
-      setTimeout(() => {
-        startCyberMusic();
-        // Если браузер заблокировал автозапуск, запустим при первом касании
-        const unlock = () => {
-          if (!ytPlaying) startCyberMusic();
-          document.removeEventListener('click', unlock);
-          document.removeEventListener('touchstart', unlock);
-        };
-        document.addEventListener('click', unlock);
-        document.addEventListener('touchstart', unlock);
-      }, 900);
-
-      soundToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (ytPlaying) stopCyberMusic();
-        else startCyberMusic();
-      });
-
-    } else if (extra.musicUrl) {
-      // Ведьмак: MP3 «The Trail»
-      if (cyberFrame) cyberFrame.remove();
-      audioMode = 'audio';
-      bgMusic.src = extra.musicUrl;
-      bgMusic.volume = 0.55;
-
-      const tryPlay = () => {
-        const promise = bgMusic.play();
-        if (promise !== undefined) {
-          promise.then(() => updateSoundUI(true)).catch(() => updateSoundUI(false));
-        }
+      const tryAutoplay = () => {
+        bgAudio.play().then(() => {
+          setPlayingUI(true);
+          setMuteUI(false);
+        }).catch(() => {
+          setPlayingUI(false);
+        });
       };
-      tryPlay();
+      tryAutoplay();
 
+      // Запуск при первом клике, если автоплей заблокирован
       const unlock = () => {
-        if (bgMusic.paused && !bgMusic.dataset.userStopped) {
-          bgMusic.play().then(() => updateSoundUI(true)).catch(() => {});
+        if (bgAudio.paused && !bgAudio.dataset.userStopped) {
+          bgAudio.play().then(() => {
+            setPlayingUI(true);
+            setMuteUI(false);
+          }).catch(() => {});
         }
         document.removeEventListener('click', unlock);
         document.removeEventListener('touchstart', unlock);
@@ -400,20 +422,119 @@ if (!game) {
       document.addEventListener('click', unlock);
       document.addEventListener('touchstart', unlock);
 
-      soundToggle.addEventListener('click', (e) => {
+      mpPlay.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (bgMusic.paused) {
-          delete bgMusic.dataset.userStopped;
-          bgMusic.play().then(() => updateSoundUI(true)).catch(() => {});
+        if (bgAudio.paused) {
+          delete bgAudio.dataset.userStopped;
+          bgAudio.play().then(() => setPlayingUI(true)).catch(() => {});
         } else {
-          bgMusic.dataset.userStopped = '1';
-          bgMusic.pause();
-          updateSoundUI(false);
+          bgAudio.dataset.userStopped = '1';
+          bgAudio.pause();
+          setPlayingUI(false);
         }
       });
+
+      mpMute.addEventListener('click', (e) => {
+        e.stopPropagation();
+        bgAudio.muted = !bgAudio.muted;
+        setMuteUI(bgAudio.muted);
+      });
+
+      mpVolume.addEventListener('input', (e) => {
+        bgAudio.volume = e.target.value / 100;
+      });
+
+    } else if (extra.musicType === 'youtube') {
+      // Инициализация YouTube IFrame API
+      window.onYouTubeIframeAPIReady = () => {
+        ytPlayerObj = new YT.Player('ytPlayer', {
+          height: '1',
+          width: '1',
+          videoId: extra.ytVideoId,
+          playerVars: {
+            autoplay: 1,
+            loop: 1,
+            playlist: extra.ytVideoId,
+            controls: 0,
+            playsinline: 1,
+            rel: 0,
+            modestbranding: 1
+          },
+          events: {
+            onReady: (event) => {
+              ytReady = true;
+              event.target.setVolume(65);
+              // Попытка автозапуска со звуком
+              event.target.playVideo();
+              // Если браузер блокирует звук — попробуем размьютить, при неудаче ждём клик
+              setTimeout(() => {
+                if (ytPlayerObj && ytPlayerObj.getPlayerState() !== 1) {
+                  // Заблокирован автоплей -> попробуем при клике
+                  const unlockYT = () => {
+                    if (ytPlayerObj) {
+                      ytPlayerObj.unMute();
+                      ytPlayerObj.setVolume(65);
+                      ytPlayerObj.playVideo();
+                    }
+                    document.removeEventListener('click', unlockYT);
+                    document.removeEventListener('touchstart', unlockYT);
+                  };
+                  document.addEventListener('click', unlockYT);
+                  document.addEventListener('touchstart', unlockYT);
+                }
+              }, 800);
+            },
+            onStateChange: (event) => {
+              if (event.data === 1) { // Playing
+                setPlayingUI(true);
+                if (ytPlayerObj && ytPlayerObj.isMuted && ytPlayerObj.isMuted()) {
+                  // Если играет, но замьючен — оставляем UI как есть
+                } else {
+                  setMuteUI(false);
+                }
+              } else if (event.data === 2 || event.data === 0) { // Paused/Ended
+                setPlayingUI(false);
+              }
+            }
+          }
+        });
+      };
+
+      // Если API уже загрузился
+      if (window.YT && window.YT.Player) {
+        window.onYouTubeIframeAPIReady();
+      }
+
+      mpPlay.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!ytReady || !ytPlayerObj) return;
+        const state = ytPlayerObj.getPlayerState();
+        if (state === 1) {
+          ytPlayerObj.pauseVideo();
+          setPlayingUI(false);
+        } else {
+          ytPlayerObj.playVideo();
+          setPlayingUI(true);
+        }
+      });
+
+      mpMute.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!ytReady || !ytPlayerObj) return;
+        if (ytPlayerObj.isMuted()) {
+          ytPlayerObj.unMute();
+          setMuteUI(false);
+        } else {
+          ytPlayerObj.mute();
+          setMuteUI(true);
+        }
+      });
+
+      mpVolume.addEventListener('input', (e) => {
+        if (!ytReady || !ytPlayerObj) return;
+        ytPlayerObj.setVolume(parseInt(e.target.value, 10));
+      });
     }
-  } else {
-    if (cyberFrame) cyberFrame.remove();
   }
 
   content.innerHTML = `
