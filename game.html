@@ -131,7 +131,7 @@
 
   main{padding:22px 18px 140px;max-width:1000px;margin:0 auto}
 
-  /* ===== НОВЫЙ МУЗЫКАЛЬНЫЙ ПЛЕЕР ===== */
+  /* ===== МУЗЫКАЛЬНЫЙ ПЛЕЕР ===== */
   .music-player{
     position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));
     z-index:120;width:min(92vw,460px);display:none;align-items:center;gap:12px;
@@ -155,7 +155,6 @@
   .mp-title{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
   .mp-sub{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 
-  /* Эквалайзер */
   .mp-eq{display:flex;align-items:flex-end;gap:3px;height:20px;flex-shrink:0}
   .mp-eq span{
     width:3px;height:5px;border-radius:2px;background:var(--a2);
@@ -182,9 +181,7 @@
   .mp-btn.play{background:linear-gradient(135deg,var(--t1),var(--t2));color:#050507;border:none}
 
   .mp-volume-wrap{display:flex;align-items:center;gap:6px;flex-shrink:0}
-  .mp-volume{
-    width:60px;accent-color:var(--a2);cursor:pointer;
-  }
+  .mp-volume{width:60px;accent-color:var(--a2);cursor:pointer}
 
   .game-hero{height:240px;border-radius:20px;position:relative;overflow:hidden;margin-bottom:18px;border:1px solid var(--border)}
   .game-hero::before{content:"";position:absolute;inset:0;background:var(--cover-gradient);opacity:.85}
@@ -272,32 +269,33 @@
   <button class="mp-btn play" id="mpPlay" title="Play/Pause">▶</button>
   <div class="mp-volume-wrap">
     <button class="mp-btn" id="mpMute" title="Звук">🔊</button>
-    <input type="range" class="mp-volume" id="mpVolume" min="0" max="100" value="60">
+    <input type="range" class="mp-volume" id="mpVolume" min="0" max="100" value="65">
   </div>
 </div>
 
 <!-- Скрытый аудио-плеер для Ведьмака -->
 <audio id="bgAudio" loop preload="none"></audio>
 
-<!-- Скрытый контейнер YouTube API для Киберпанка -->
+<!-- Скрытый контейнер YouTube API -->
 <div id="ytPlayer" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"></div>
 
-<script src="data.js?v=15"></script>
+<script src="data.js?v=16"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-/* ===== ВСТРОЕННЫЕ ДАННЫЕ ДЛЯ ИГР ===== */
+/* ===== ДАННЫЕ ДЛЯ ИГР ===== */
 const BUILTIN_EXTRA = {
   cyberpunk2077: {
     theme: { t1:'#fcee0a', t2:'#00f0ff', t3:'#ff003c', t4:'#7a00ff' },
     bodyClass: 'theme-cyberpunk',
     musicType: 'youtube',
-    ytVideoId: 'LembH8b0Z1U', // Cyberpunk 2077 E3 2018 Trailer — Hyper «Spoiler»
+    // Официальный кинематографичный трейлер — в нём звучит Hyper — Spoiler
+    ytVideoId: '8X2kIfS6fb8',
     trackTitle: 'Hyper — Spoiler',
-    trackSub: 'Cyberpunk 2077 (из трейлера E3 2018)',
+    trackSub: 'Cyberpunk 2077 (официальный трейлер)',
     videos: [
-      { title:'Cyberpunk 2077 — Официальный трейлер', url:'https://www.youtube.com/embed/8X2kIfS6fb8' },
-      { title:'Cyberpunk 2077 — E3 2018 трейлер (Hyper — Spoiler)', url:'https://www.youtube.com/embed/LembH8b0Z1U' },
-      { title:'Cyberpunk 2077: Phantom Liberty — трейлер', url:'https://www.youtube.com/embed/0x3E7lF2h8k' }
+      { title:'Cyberpunk 2077 — Официальный кинематографичный трейлер (Hyper — Spoiler)', url:'https://www.youtube.com/embed/8X2kIfS6fb8' },
+      { title:'Cyberpunk 2077: Phantom Liberty — Официальный трейлер', url:'https://www.youtube.com/embed/TxKQyChVfEY' },
+      { title:'Cyberpunk 2077 — Финальный трейлер (Launch Trailer)', url:'https://www.youtube.com/embed/UnF2mC1gM8A' }
     ]
   },
   witcher3: {
@@ -336,18 +334,12 @@ document.documentElement.setAttribute('data-theme', savedTheme);
 
 let ytPlayerObj = null;
 let ytReady = false;
-let isPlaying = false;
-let isMuted = false;
-let currentMode = null;
 
 function setPlayingUI(playing) {
-  isPlaying = playing;
   player.classList.toggle('playing', playing);
   mpPlay.textContent = playing ? '⏸' : '▶';
 }
-
 function setMuteUI(muted) {
-  isMuted = muted;
   mpMute.textContent = muted ? '🔇' : '🔊';
 }
 
@@ -392,23 +384,16 @@ if (!game) {
     mpTitle.textContent = extra.trackTitle;
     mpSub.textContent = extra.trackSub;
     mpCover.textContent = game.id === 'cyberpunk2077' ? '⚡' : '🐺';
-    currentMode = extra.musicType;
 
     if (extra.musicType === 'audio') {
       bgAudio.src = extra.musicUrl;
       bgAudio.volume = 0.6;
 
-      const tryAutoplay = () => {
-        bgAudio.play().then(() => {
-          setPlayingUI(true);
-          setMuteUI(false);
-        }).catch(() => {
-          setPlayingUI(false);
-        });
-      };
-      tryAutoplay();
+      bgAudio.play().then(() => {
+        setPlayingUI(true);
+        setMuteUI(false);
+      }).catch(() => setPlayingUI(false));
 
-      // Запуск при первом клике, если автоплей заблокирован
       const unlock = () => {
         if (bgAudio.paused && !bgAudio.dataset.userStopped) {
           bgAudio.play().then(() => {
@@ -445,7 +430,6 @@ if (!game) {
       });
 
     } else if (extra.musicType === 'youtube') {
-      // Инициализация YouTube IFrame API
       window.onYouTubeIframeAPIReady = () => {
         ytPlayerObj = new YT.Player('ytPlayer', {
           height: '1',
@@ -464,12 +448,10 @@ if (!game) {
             onReady: (event) => {
               ytReady = true;
               event.target.setVolume(65);
-              // Попытка автозапуска со звуком
               event.target.playVideo();
-              // Если браузер блокирует звук — попробуем размьютить, при неудаче ждём клик
+
               setTimeout(() => {
                 if (ytPlayerObj && ytPlayerObj.getPlayerState() !== 1) {
-                  // Заблокирован автоплей -> попробуем при клике
                   const unlockYT = () => {
                     if (ytPlayerObj) {
                       ytPlayerObj.unMute();
@@ -485,14 +467,10 @@ if (!game) {
               }, 800);
             },
             onStateChange: (event) => {
-              if (event.data === 1) { // Playing
+              if (event.data === 1) {
                 setPlayingUI(true);
-                if (ytPlayerObj && ytPlayerObj.isMuted && ytPlayerObj.isMuted()) {
-                  // Если играет, но замьючен — оставляем UI как есть
-                } else {
-                  setMuteUI(false);
-                }
-              } else if (event.data === 2 || event.data === 0) { // Paused/Ended
+                setMuteUI(false);
+              } else if (event.data === 2 || event.data === 0) {
                 setPlayingUI(false);
               }
             }
@@ -500,7 +478,6 @@ if (!game) {
         });
       };
 
-      // Если API уже загрузился
       if (window.YT && window.YT.Player) {
         window.onYouTubeIframeAPIReady();
       }
