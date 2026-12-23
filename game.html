@@ -27,7 +27,7 @@
     transition:background .5s ease,color .4s ease;
   }
 
-  /* ПЛАВНЫЙ БЫСТРЫЙ РАСПЛЫВАЮЩИЙСЯ ГРАДИЕНТ */
+  /* ФОН */
   .bg-gradient{
     position:fixed;inset:-45%;z-index:-1;
     background:
@@ -55,51 +55,33 @@
   }
   html[data-theme="light"] .bg-gradient{opacity:.45}
   html[data-theme="light"] .bg-gradient::after{opacity:.35}
-
   @keyframes gradientSpread{
-    0%   {transform:translate3d(0,0,0) scale(1) rotate(0deg);}
-    50%  {transform:translate3d(-4%,3%,0) scale(1.12) rotate(2deg);}
-    100% {transform:translate3d(4%,-3%,0) scale(1.06) rotate(-2deg);}
+    0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}
+    50%{transform:translate3d(-4%,3%,0) scale(1.12) rotate(2deg)}
+    100%{transform:translate3d(4%,-3%,0) scale(1.06) rotate(-2deg)}
   }
   @keyframes gradientCounter{
-    0%   {transform:translate3d(0,0,0) scale(1) rotate(0deg);}
-    50%  {transform:translate3d(5%,-4%,0) scale(1.15) rotate(-3deg);}
-    100% {transform:translate3d(-5%,4%,0) scale(1.08) rotate(2deg);}
+    0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}
+    50%{transform:translate3d(5%,-4%,0) scale(1.15) rotate(-3deg)}
+    100%{transform:translate3d(-5%,4%,0) scale(1.08) rotate(2deg)}
   }
 
-  /* КИБЕРПАНК: БЫСТРЕЕ И ЭНЕРГИЧНЕЕ */
   @keyframes cyberPulse{
-    0%,100%{filter:blur(95px) saturate(190%) hue-rotate(0deg);}
-    33%    {filter:blur(95px) saturate(235%) hue-rotate(18deg);}
-    66%    {filter:blur(95px) saturate(215%) hue-rotate(-15deg);}
+    0%,100%{filter:blur(95px) saturate(190%) hue-rotate(0deg)}
+    33%{filter:blur(95px) saturate(235%) hue-rotate(18deg)}
+    66%{filter:blur(95px) saturate(215%) hue-rotate(-15deg)}
   }
-  body.theme-cyberpunk .bg-gradient{
-    animation:gradientSpread 5.5s ease-in-out infinite alternate, cyberPulse 3.8s ease-in-out infinite;
-  }
-  body.theme-cyberpunk .bg-gradient::after{
-    animation:gradientCounter 4.2s ease-in-out infinite alternate;
-  }
+  body.theme-cyberpunk .bg-gradient{animation:gradientSpread 5.5s ease-in-out infinite alternate, cyberPulse 3.8s ease-in-out infinite}
+  body.theme-cyberpunk .bg-gradient::after{animation:gradientCounter 4.2s ease-in-out infinite alternate}
 
-  /* ВЕДЬМАК: ПЛАВНОЕ ТЁПЛОЕ МЕРЦАНИЕ */
-  @keyframes witcherGlow{
-    0%,100%{opacity:.68;}
-    50%    {opacity:.85;}
-  }
-  body.theme-witcher .bg-gradient{
-    animation:gradientSpread 8.5s ease-in-out infinite alternate, witcherGlow 4.5s ease-in-out infinite;
-  }
-  body.theme-witcher .bg-gradient::after{
-    animation:gradientCounter 6.5s ease-in-out infinite alternate;
-  }
+  @keyframes witcherGlow{0%,100%{opacity:.68}50%{opacity:.85}}
+  body.theme-witcher .bg-gradient{animation:gradientSpread 8.5s ease-in-out infinite alternate, witcherGlow 4.5s ease-in-out infinite}
+  body.theme-witcher .bg-gradient::after{animation:gradientCounter 6.5s ease-in-out infinite alternate}
 
-  /* ПЛАВАЮЩИЕ ЧАСТИЦЫ ДЛЯ КИБЕРПАНКА */
+  /* ЧАСТИЦЫ */
   .particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .5s ease}
   body.theme-cyberpunk .particles{opacity:1}
-  .particle{
-    position:absolute;width:3px;height:3px;border-radius:50%;
-    background:var(--t2);box-shadow:0 0 10px var(--t2);
-    animation:floatUp linear infinite;
-  }
+  .particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--t2);box-shadow:0 0 10px var(--t2);animation:floatUp linear infinite}
   @keyframes floatUp{
     0%{transform:translateY(105vh) scale(0);opacity:0}
     12%{opacity:1}
@@ -129,36 +111,54 @@
   }
   .back-btn:hover{border-color:var(--a2);box-shadow:0 0 14px var(--shadow)}
 
-  main{padding:22px 18px 130px;max-width:1000px;margin:0 auto}
+  main{padding:22px 18px 140px;max-width:1000px;margin:0 auto}
 
-  /* ===== БОКОВОЙ ПОЛУПРОЗРАЧНЫЙ ПЛЕЕР ===== */
+  /* ===== ПЛАВАЮЩИЙ ПЛЕЕР СБОКУ СПРАВА + ПЕРЕТАСКИВАНИЕ ===== */
   .music-player{
-    position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));
-    z-index:120;width:330px;display:none;align-items:center;gap:10px;
-    padding:9px 12px;border-radius:16px;
+    position:fixed;
+    right:18px;
+    bottom:calc(22px + env(safe-area-inset-bottom));
+    left:auto;
+    top:auto;
+    z-index:300;
+    width:340px;
+    max-width:calc(100vw - 24px);
+    display:none;
+    flex-direction:column;
+    gap:8px;
+    padding:10px 12px;
+    border-radius:16px;
     background:rgba(10,10,16,.72);
-    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
     border:1px solid rgba(255,255,255,.14);
     box-shadow:0 8px 28px rgba(0,0,0,.45), 0 0 20px var(--shadow);
-    opacity:.78;transition:opacity .25s ease,transform .25s ease;
+    opacity:.82;
+    transition:opacity .25s ease, box-shadow .25s ease;
     animation:playerIn .35s ease;
+    touch-action:none;
+    user-select:none;
+    cursor:grab;
   }
   .music-player.visible{display:flex}
-  .music-player:hover{opacity:1;transform:translateY(-2px)}
-  @keyframes playerIn{from{opacity:0;transform:translateY(20px)}to{opacity:.78;transform:translateY(0)}}
+  .music-player:hover{opacity:1}
+  .music-player.dragging{opacity:1;cursor:grabbing;box-shadow:0 12px 36px rgba(0,0,0,.6),0 0 26px var(--shadow)}
+  @keyframes playerIn{from{opacity:0;transform:translateY(20px)}to{opacity:.82;transform:translateY(0)}}
 
+  .mp-main{display:flex;align-items:center;gap:10px;width:100%}
   .mp-cover{
     width:38px;height:38px;border-radius:10px;flex-shrink:0;
     display:flex;align-items:center;justify-content:center;
     background:linear-gradient(135deg,var(--t1),var(--t2));
     color:#050507;font-size:16px;font-weight:900;
     box-shadow:0 0 14px var(--shadow);
+    pointer-events:none;
   }
-  .mp-info{flex:1;min-width:0}
+  .mp-info{flex:1;min-width:0;pointer-events:none}
   .mp-title{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
   .mp-sub{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 
-  .mp-eq{display:flex;align-items:flex-end;gap:2px;height:16px;flex-shrink:0}
+  .mp-eq{display:flex;align-items:flex-end;gap:2px;height:16px;flex-shrink:0;pointer-events:none}
   .mp-eq span{
     width:3px;height:4px;border-radius:2px;background:var(--a2);
     animation:eqBounce .9s ease-in-out infinite;
@@ -169,10 +169,7 @@
   .mp-eq span:nth-child(2){animation-delay:.15s}
   .mp-eq span:nth-child(3){animation-delay:.3s}
   .mp-eq span:nth-child(4){animation-delay:.45s}
-  @keyframes eqBounce{
-    0%,100%{height:4px}
-    50%{height:15px}
-  }
+  @keyframes eqBounce{0%,100%{height:4px}50%{height:15px}}
 
   .mp-btn{
     width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
@@ -186,6 +183,21 @@
   .mp-volume-wrap{display:flex;align-items:center;gap:5px;flex-shrink:0}
   .mp-volume{width:48px;accent-color:var(--a2);cursor:pointer}
 
+  /* Прогресс + время */
+  .mp-progress{
+    display:flex;align-items:center;gap:8px;width:100%;
+    padding-top:2px;
+  }
+  .mp-time{
+    font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;
+    width:32px;text-align:center;flex-shrink:0;pointer-events:none;
+  }
+  .mp-seek{
+    flex:1;height:4px;accent-color:var(--a2);cursor:pointer;
+    min-width:0;
+  }
+
+  /* Страница игры */
   .game-hero{height:240px;border-radius:20px;position:relative;overflow:hidden;margin-bottom:18px;border:1px solid var(--border)}
   .game-hero::before{content:"";position:absolute;inset:0;background:var(--cover-gradient);opacity:.85}
   .game-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
@@ -217,7 +229,6 @@
     background:linear-gradient(180deg,var(--t1),var(--t2));box-shadow:0 0 12px var(--shadow);
   }
 
-  /* ВИДЕО */
   .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:10px}
   .video-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease}
   .video-card:hover{border-color:var(--a2);box-shadow:0 6px 24px var(--shadow)}
@@ -227,7 +238,6 @@
   .video-title a{font-size:11px;color:var(--a2);text-decoration:none;flex-shrink:0}
   .video-title a:hover{text-decoration:underline}
 
-  /* ГАЙДЫ */
   details.guide-block{
     background:var(--surface);border:1px solid var(--border);border-radius:16px;
     margin-bottom:12px;overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease;
@@ -246,13 +256,16 @@
 
   .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:48px;padding-bottom:env(safe-area-inset-bottom)}
 
-  @media(max-width:768px){
+  @media(max-width:600px){
     .music-player{
-      left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
-      width:auto;opacity:.88;
+      right:12px;
+      left:auto;
+      bottom:calc(14px + env(safe-area-inset-bottom));
+      width:300px;
+      opacity:.88;
     }
     .mp-volume-wrap{display:none}
-    main{padding-bottom:110px}
+    main{padding-bottom:120px}
   }
 </style>
 </head>
@@ -266,28 +279,33 @@
 </header>
 <main id="content"></main>
 
-<!-- ===== БОКОВОЙ ПЛЕЕР ===== -->
+<!-- ===== БОКОВОЙ ПЕРЕТАСКИВАЕМЫЙ ПЛЕЕР ===== -->
 <div class="music-player" id="musicPlayer">
-  <div class="mp-cover" id="mpCover">🎵</div>
-  <div class="mp-info">
-    <div class="mp-title" id="mpTitle">Трек</div>
-    <div class="mp-sub" id="mpSub">Саундтрек</div>
+  <div class="mp-main">
+    <div class="mp-cover" id="mpCover">🎵</div>
+    <div class="mp-info">
+      <div class="mp-title" id="mpTitle">Трек</div>
+      <div class="mp-sub" id="mpSub">Саундтрек</div>
+    </div>
+    <div class="mp-eq"><span></span><span></span><span></span><span></span></div>
+    <button class="mp-btn play" id="mpPlay" title="Play/Pause">▶</button>
+    <div class="mp-volume-wrap">
+      <button class="mp-btn" id="mpMute" title="Звук">🔇</button>
+      <input type="range" class="mp-volume" id="mpVolume" min="0" max="100" value="65">
+    </div>
   </div>
-  <div class="mp-eq"><span></span><span></span><span></span><span></span></div>
-  <button class="mp-btn play" id="mpPlay" title="Play/Pause">▶</button>
-  <div class="mp-volume-wrap">
-    <button class="mp-btn" id="mpMute" title="Звук">🔇</button>
-    <input type="range" class="mp-volume" id="mpVolume" min="0" max="100" value="65">
+  <div class="mp-progress">
+    <span class="mp-time" id="mpTimeCur">0:00</span>
+    <input type="range" class="mp-seek" id="mpSeek" min="0" max="100" value="0" step="0.1">
+    <span class="mp-time" id="mpTimeDur">0:00</span>
   </div>
 </div>
 
-<!-- Скрытый аудио-плеер для Ведьмака -->
 <audio id="bgAudio" loop preload="none"></audio>
 
-<!-- Скрытый контейнер YouTube API -->
 <div id="ytPlayer" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"></div>
 
-<script src="data.js?v=17"></script>
+<script src="data.js?v=18"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 /* ===== ДАННЫЕ ДЛЯ ИГР ===== */
@@ -296,7 +314,6 @@ const BUILTIN_EXTRA = {
     theme: { t1:'#fcee0a', t2:'#00f0ff', t3:'#ff003c', t4:'#7a00ff' },
     bodyClass: 'theme-cyberpunk',
     musicType: 'youtube',
-    // Официальный кинематографичный трейлер — в нём звучит Hyper — Spoiler
     ytVideoId: '8X2kIfS6fb8',
     trackTitle: 'Hyper — Spoiler',
     trackSub: 'Cyberpunk 2077 (официальный трейлер)',
@@ -335,6 +352,9 @@ const mpCover = document.getElementById('mpCover');
 const mpPlay = document.getElementById('mpPlay');
 const mpMute = document.getElementById('mpMute');
 const mpVolume = document.getElementById('mpVolume');
+const mpSeek = document.getElementById('mpSeek');
+const mpTimeCur = document.getElementById('mpTimeCur');
+const mpTimeDur = document.getElementById('mpTimeDur');
 const bgAudio = document.getElementById('bgAudio');
 
 const savedTheme = localStorage.getItem('orstho-theme') || 'dark';
@@ -343,17 +363,88 @@ document.documentElement.setAttribute('data-theme', savedTheme);
 let ytPlayerObj = null;
 let ytReady = false;
 let audioUnlocked = false;
+let isSeeking = false;
+let ytTimer = null;
+
+function formatTime(sec) {
+  if (!sec || isNaN(sec) || sec < 0) return '0:00';
+  sec = Math.floor(sec);
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
 
 function setPlayingUI(playing, audible) {
-  // Если звук замьючен/не разблокирован, эквалайзер не бегает
   const reallyPlaying = playing && (audible !== false);
   player.classList.toggle('playing', reallyPlaying);
   mpPlay.textContent = playing ? '⏸' : '▶';
 }
-
 function setMuteUI(muted) {
   mpMute.textContent = muted ? '🔇' : '🔊';
 }
+function updateProgress(cur, dur) {
+  if (!isSeeking) {
+    const safeDur = (dur && isFinite(dur) && dur > 0) ? dur : 100;
+    if (dur && isFinite(dur) && dur > 0) {
+      mpSeek.max = dur;
+    }
+    mpSeek.value = Math.min(cur || 0, safeDur);
+  }
+  mpTimeCur.textContent = formatTime(cur || 0);
+  mpTimeDur.textContent = formatTime(dur || 0);
+}
+
+/* ===== ПЕРЕТАСКИВАНИЕ ПЛЕЕРА ===== */
+(function makeDraggable() {
+  let dragging = false;
+  let startX = 0, startY = 0, startLeft = 0, startTop = 0;
+
+  function onDown(e) {
+    // Игнорируем нажатия по кнопкам и ползункам
+    if (e.target.closest('button, input, a')) return;
+    const rect = player.getBoundingClientRect();
+    dragging = true;
+    player.classList.add('dragging');
+    player.style.left = rect.left + 'px';
+    player.style.top = rect.top + 'px';
+    player.style.right = 'auto';
+    player.style.bottom = 'auto';
+    player.style.transform = 'none';
+    startX = e.clientX;
+    startY = e.clientY;
+    startLeft = rect.left;
+    startTop = rect.top;
+    e.preventDefault();
+  }
+
+  function onMove(e) {
+    if (!dragging) return;
+    const rect = player.getBoundingClientRect();
+    let newLeft = startLeft + (e.clientX - startX);
+    let newTop = startTop + (e.clientY - startY);
+    const maxLeft = window.innerWidth - rect.width - 8;
+    const maxTop = window.innerHeight - rect.height - 8;
+    newLeft = Math.max(8, Math.min(newLeft, maxLeft));
+    newTop = Math.max(8, Math.min(newTop, maxTop));
+    player.style.left = newLeft + 'px';
+    player.style.top = newTop + 'px';
+    e.preventDefault();
+  }
+
+  function onUp() {
+    if (!dragging) return;
+    dragging = false;
+    player.classList.remove('dragging');
+  }
+
+  player.addEventListener('mousedown', onDown);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+
+  player.addEventListener('touchstart', onDown, { passive: false });
+  window.addEventListener('touchmove', onMove, { passive: false });
+  window.addEventListener('touchend', onUp);
+})();
 
 if (!game) {
   content.innerHTML = `
@@ -402,6 +493,16 @@ if (!game) {
       bgAudio.volume = 0.65;
       bgAudio.muted = false;
       setMuteUI(false);
+
+      bgAudio.addEventListener('loadedmetadata', () => {
+        if (isFinite(bgAudio.duration)) {
+          mpSeek.max = bgAudio.duration;
+          mpTimeDur.textContent = formatTime(bgAudio.duration);
+        }
+      });
+      bgAudio.addEventListener('timeupdate', () => {
+        updateProgress(bgAudio.currentTime, bgAudio.duration);
+      });
 
       const playAudio = () => {
         bgAudio.play().then(() => {
@@ -460,6 +561,18 @@ if (!game) {
         }
       });
 
+      // Перемотка для MP3
+      mpSeek.addEventListener('input', (e) => {
+        isSeeking = true;
+        const val = parseFloat(e.target.value);
+        mpTimeCur.textContent = formatTime(val);
+      });
+      mpSeek.addEventListener('change', (e) => {
+        isSeeking = false;
+        const val = parseFloat(e.target.value);
+        if (isFinite(bgAudio.duration)) bgAudio.currentTime = val;
+      });
+
     } else if (extra.musicType === 'youtube') {
       window.onYouTubeIframeAPIReady = () => {
         ytPlayerObj = new YT.Player('ytPlayer', {
@@ -481,23 +594,22 @@ if (!game) {
               event.target.setVolume(65);
               event.target.unMute();
               setMuteUI(false);
-              // Пытаемся запустить
               tryStartYT();
+              ytTimer = setInterval(syncYTProgress, 300);
             },
             onStateChange: (event) => {
               if (!ytPlayerObj) return;
               const state = event.data;
               const muted = ytPlayerObj.isMuted ? ytPlayerObj.isMuted() : false;
-              if (state === 1) { // playing
+              if (state === 1) {
                 if (muted || !audioUnlocked) {
-                  // YouTube играет вхолостую/замьючен — ждём клика пользователя
                   setPlayingUI(false, false);
                   setMuteUI(true);
                 } else {
                   setPlayingUI(true, true);
                   setMuteUI(false);
                 }
-              } else if (state === 2 || state === 0) { // paused / ended
+              } else if (state === 2 || state === 0) {
                 setPlayingUI(false, false);
               }
             }
@@ -516,7 +628,15 @@ if (!game) {
         ytPlayerObj.playVideo();
       }
 
-      // Разблокировка звука по первому клику/тапу в любом месте
+      function syncYTProgress() {
+        if (!ytReady || !ytPlayerObj || typeof ytPlayerObj.getDuration !== 'function') return;
+        const dur = ytPlayerObj.getDuration();
+        const cur = ytPlayerObj.getCurrentTime();
+        if (dur > 0) {
+          updateProgress(cur, dur);
+        }
+      }
+
       const unlockYT = () => {
         if (!ytReady || !ytPlayerObj) return;
         audioUnlocked = true;
@@ -569,6 +689,19 @@ if (!game) {
         if (v > 0 && ytPlayerObj.isMuted()) {
           ytPlayerObj.unMute();
           setMuteUI(false);
+        }
+      });
+
+      // Перемотка для YouTube
+      mpSeek.addEventListener('input', (e) => {
+        isSeeking = true;
+        mpTimeCur.textContent = formatTime(parseFloat(e.target.value));
+      });
+      mpSeek.addEventListener('change', (e) => {
+        isSeeking = false;
+        const val = parseFloat(e.target.value);
+        if (ytReady && ytPlayerObj && typeof ytPlayerObj.seekTo === 'function') {
+          ytPlayerObj.seekTo(val, true);
         }
       });
     }
