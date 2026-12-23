@@ -32,9 +32,11 @@
   .menu-btn:active{transform:scale(.92)}
 
   main{padding:22px 18px 80px;max-width:1100px;margin:0 auto}
-  h1{font-family:'Orbitron',sans-serif;font-weight:800;font-size:26px;line-height:1.15;margin-bottom:8px;letter-spacing:1px}
+  h1{font-family:'Orbitron',sans-serif;font-weight:800;font-size:26px;line-height:1.15;margin-bottom:10px;letter-spacing:1px}
   h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .subtitle{color:var(--muted);font-size:14px;margin-bottom:26px}
+  .subtitle-wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:28px}
+  .subtitle-wrap span{font-size:13px;color:var(--muted)}
+  .subtitle-wrap .dot{color:var(--a2);font-weight:700}
   h2{font-family:'Orbitron',sans-serif;font-weight:700;font-size:16px;margin:30px 0 14px;letter-spacing:1px;display:flex;align-items:center;gap:10px}
   h2::before{content:"";width:5px;height:20px;border-radius:3px;background:linear-gradient(180deg,var(--a1),var(--a2));box-shadow:0 0 12px var(--shadow)}
 
@@ -151,7 +153,13 @@ function render() {
 function renderHome(app) {
   app.innerHTML = `
     <h1>Популярные <span>игры</span> и гайды</h1>
-    <p class="subtitle">Топ проектов 2025–2026, описания, факты и руководства.</p>
+    <div class="subtitle-wrap">
+      <span>Хиты и новинки 2025–2026</span>
+      <span class="dot">•</span>
+      <span>прохождения на 100%</span>
+      <span class="dot">•</span>
+      <span>описания, факты и руководства</span>
+    </div>
     <h2>Популярные игры</h2>
     <div class="games-grid" id="gamesGrid"></div>
     <div class="footer">© ORSTHO GAMES</div>
