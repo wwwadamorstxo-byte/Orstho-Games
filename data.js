@@ -1,15 +1,21 @@
 window.GAME_NEWS = [
   {date:'10 декабря 2026',title:'GTA VI — триумфатор The Game Awards 2026',text:'Grand Theft Auto VI забрала 8 наград, включая «Игру года». Проект Rockstar Games обошёл по количеству наград Clair Obscur: Expedition 33 (9 наград в 2025).'},
   {date:'10 декабря 2026',title:'The Witcher 4 признана самой ожидаемой игрой',text:'CD Projekt RED показала новый трейлер с Геральтом и героиней Леди Гаги. Релиз запланирован на 2028 год.'},
-  {date:'6 декабря 2026',title:'Zelda: Ocarina of Time вернула себе трон Metacritic',text:'Классика Nintendo 64 снова стала лучшей игрой всех времён по версии Metacritic, обойдя GTA VI. У обеих игр по 99 баллов.'},
+  {date:'6 декабря 2026',title:'Zelda: Ocarina of Time вернула себе трон Metacritic',text:'Классика Nintendo 64 снова стала лучшей игрой всех времён по версии Metacritic, обойдя GTA VI.'},
   {date:'10 декабря 2026',title:'Анонс BioShock: Memento Mori',text:'Первая новая часть серии с 2013 года. Также анонсирован ремейк оригинального BioShock (выход — начало 2028 года).'}
 ];
 
 window.GAMES_DATA = [
   {
     id:'cyberpunk2077', name:'Cyberpunk 2077', tag:'RPG / Open World', cat:'rpg',
-    gradient:'linear-gradient(135deg,#1a1a2e,#ff00cc)',
+    gradient:'linear-gradient(135deg,#fcee0a,#00f0ff)',
     cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg',
+    theme:{t1:'#fcee0a', t2:'#00f0ff', t3:'#ff003c', t4:'#7a00ff'},
+    videos:[
+      {title:'Cyberpunk 2077 — Официальный трейлер', url:'https://www.youtube.com/embed/8X2kIfS6fb8'},
+      {title:'Cyberpunk 2077 — Геймплейный трейлер', url:'https://www.youtube.com/embed/UnF2mC1gM8A'},
+      {title:'Cyberpunk 2077 — E3 Кинематографичный трейлер', url:'https://www.youtube.com/embed/LembH8b0Z1U'}
+    ],
     desc:'Футуристическая RPG в Найт-Сити. Три жизненных пути, глубокий сюжет, перестрелки и импланты. После обновления 2.0 и DLC Phantom Liberty — одна из лучших RPG современности.',
     facts:'Вышла в 2020 году. После крупных обновлений получила новую систему перков, улучшенный ИИ и DLC Phantom Liberty. Metacritic: 86/100 (PC).',
     meta:{'Жанр':'RPG / Open World','Разработчик':'CD Projekt RED','Год':'2020','Платформы':'PC, PS4/5, Xbox One/Series','Режимы':'Сюжет'},
@@ -23,8 +29,14 @@ window.GAMES_DATA = [
   },
   {
     id:'witcher3', name:'Ведьмак 3: Дикая Охота', tag:'RPG / Open World', cat:'rpg',
-    gradient:'linear-gradient(135deg,#2c1810,#8b0000)',
+    gradient:'linear-gradient(135deg,#8b0000,#c89b3c)',
     cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg',
+    theme:{t1:'#8b0000', t2:'#c89b3c', t3:'#2e4a3b', t4:'#4a1c10'},
+    videos:[
+      {title:'The Witcher 3 — Launch Cinematic «The Trail»', url:'https://www.youtube.com/embed/c0i88t0Kacs'},
+      {title:'The Witcher 3 — Трейлер «Sword of Destiny»', url:'https://www.youtube.com/embed/Yh05x7g0v4E'},
+      {title:'The Witcher 3 — «A Night to Remember»', url:'https://www.youtube.com/embed/2LhQ2E0wY1M'}
+    ],
     desc:'Ролевая игра о Геральте из Ривии. Огромный открытый мир, охота на монстров, сложные выборы и последствия. Одна из лучших RPG всех времён.',
     facts:'Вышла в 2015 году. Metacritic: 93/100. Включает два крупных DLC: «Каменные сердца» и «Кровь и вино».',
     meta:{'Жанр':'RPG / Open World','Разработчик':'CD Projekt RED','Год':'2015','Платформы':'PC, PS4/5, Xbox One/Series, Switch','Режимы':'Сюжет, DLC'},
