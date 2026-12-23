@@ -50,18 +50,33 @@
   /* ГЛИТЧ-АНИМАЦИЯ ДЛЯ CYBERPUNK */
   @keyframes glitchBg{
     0%,100%{filter:blur(95px) saturate(165%) hue-rotate(0deg)}
-    25%{filter:blur(95px) saturate(200%) hue-rotate(15deg)}
-    50%{filter:blur(95px) saturate(180%) hue-rotate(-10deg)}
-    75%{filter:blur(95px) saturate(220%) hue-rotate(5deg)}
+    25%{filter:blur(95px) saturate(210%) hue-rotate(18deg)}
+    50%{filter:blur(95px) saturate(180%) hue-rotate(-12deg)}
+    75%{filter:blur(95px) saturate(230%) hue-rotate(8deg)}
   }
   body.theme-cyberpunk .bg-gradient{animation:moveGradient 12s ease-in-out infinite alternate, glitchBg 6s steps(1) infinite}
 
   /* МЯГКОЕ МЕРЦАНИЕ ДЛЯ ВЕДЬМАКА */
   @keyframes witcherGlow{
     0%,100%{opacity:.68}
-    50%{opacity:.8}
+    50%{opacity:.82}
   }
   body.theme-witcher .bg-gradient{animation:moveGradient 14s ease-in-out infinite alternate, witcherGlow 5s ease-in-out infinite}
+
+  /* ПЛАВАЮЩИЕ ЧАСТИЦЫ (только для Киберпанка) */
+  .particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .5s ease}
+  body.theme-cyberpunk .particles{opacity:1}
+  .particle{
+    position:absolute;width:3px;height:3px;border-radius:50%;
+    background:var(--t2);box-shadow:0 0 8px var(--t2);
+    animation:floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(100vh) scale(0);opacity:0}
+    10%{opacity:1}
+    90%{opacity:1}
+    100%{transform:translateY(-10vh) scale(1);opacity:0}
+  }
 
   header{
     position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
@@ -90,13 +105,14 @@
   /* КНОПКА ЗВУКА */
   .sound-toggle{
     position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));right:20px;z-index:100;
-    display:flex;align-items:center;gap:8px;
+    display:none;align-items:center;gap:8px;
     padding:12px 18px;border-radius:50px;
     background:var(--surface-2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
     border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:600;
     cursor:pointer;transition:all .25s ease;
-    box-shadow:0 4px 20px rgba(0,0,0,.3);
+    box-shadow:0 4px 20px rgba(0,0,0,.35);
   }
+  .sound-toggle.visible{display:flex}
   .sound-toggle:hover{border-color:var(--a2);box-shadow:0 0 24px var(--shadow);transform:scale(1.05)}
   .sound-toggle .icon{font-size:16px}
 
@@ -163,6 +179,7 @@
 </head>
 <body>
 <div class="bg-gradient"></div>
+<div class="particles" id="particles"></div>
 <header>
   <a class="logo-wrap" href="index.html">
     <div class="logo">ORSTHO GAMES</div>
@@ -171,7 +188,7 @@
 <main id="content"></main>
 
 <!-- КНОПКА УПРАВЛЕНИЯ ЗВУКОМ -->
-<button class="sound-toggle" id="soundToggle" style="display:none;">
+<button class="sound-toggle" id="soundToggle">
   <span class="icon" id="soundIcon">🔇</span>
   <span id="soundLabel">Включить звук</span>
 </button>
@@ -179,15 +196,15 @@
 <!-- СКРЫТЫЙ АУДИО-ПЛЕЕР -->
 <audio id="bgMusic" loop preload="none"></audio>
 
-<script src="data.js?v=12"></script>
+<script src="data.js?v=13"></script>
 <script>
-/* Встроенные темы, музыка и анимации для Cyberpunk 2077 и Ведьмак 3 */
+/* ===== ВСТРОЕННЫЕ ТЕМЫ, МУЗЫКА, ВИДЕО И АНИМАЦИИ ДЛЯ ИГР ===== */
 const BUILTIN_EXTRA = {
   cyberpunk2077: {
     theme: { t1:'#fcee0a', t2:'#00f0ff', t3:'#ff003c', t4:'#7a00ff' },
     bodyClass: 'theme-cyberpunk',
-    music: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg', // заглушка, заменим ниже
-    musicUrl: 'https://wpc.4d7d.edgecastcdn.net/004D7D/media/THE%20WITCHER%203/Music/the_witcher_3_wild_hunt_the_trail_trailer_music.mp3', // для теста
+    // Трек из официального трейлера Cyberpunk 2077 (Hyper - Spoiler / трейлерная тема)
+    musicUrl: 'https://audio.ngfiles.com/876000/876890_1ccbc2e5da76a7856a2c74c6b09a65f2.mp3',
     videos: [
       { title:'Cyberpunk 2077 — Официальный трейлер', url:'https://www.youtube.com/embed/8X2kIfS6fb8' },
       { title:'Cyberpunk 2077 — E3 2018 трейлер', url:'https://www.youtube.com/embed/LembH8b0Z1U' },
@@ -197,11 +214,12 @@ const BUILTIN_EXTRA = {
   witcher3: {
     theme: { t1:'#8b0000', t2:'#c89b3c', t3:'#2e4a3b', t4:'#4a1c10' },
     bodyClass: 'theme-witcher',
+    // «The Trail» — официальная главная тема трейлера Ведьмак 3 (с женским вокалом)
     musicUrl: 'https://wpc.4d7d.edgecastcdn.net/004D7D/media/THE%20WITCHER%203/Music/the_witcher_3_wild_hunt_the_trail_trailer_music.mp3',
     videos: [
       { title:'The Witcher 3 — Кинематографичный трейлер «The Trail»', url:'https://www.youtube.com/embed/c0i88t0Kacs' },
       { title:'The Witcher 3 — Sword of Destiny', url:'https://www.youtube.com/embed/Yh05x7g0v4E' },
-      { title:'The Witcher 3 — «A Night to Remember»', url:'https://www.youtube.com/embed/2LhQ2E0wY1M' }
+      { title:'The Witcher 3 — «A Night to Remember»', url:'https://www.youtube.com/embed/Yh05x7g0v4E' }
     ]
   }
 };
@@ -215,6 +233,7 @@ const soundToggle = document.getElementById('soundToggle');
 const soundIcon = document.getElementById('soundIcon');
 const soundLabel = document.getElementById('soundLabel');
 const bgMusic = document.getElementById('bgMusic');
+const particlesBox = document.getElementById('particles');
 
 const savedTheme = localStorage.getItem('orstho-theme') || 'dark';
 document.documentElement.setAttribute('data-theme', savedTheme);
@@ -241,23 +260,65 @@ if (!game) {
     if (game.theme.t4) rs.setProperty('--t4', game.theme.t4);
   }
 
-  /* МУЗЫКА */
-  const musicUrl = BUILTIN_EXTRA[game.id]?.musicUrl;
-  if (musicUrl) {
-    bgMusic.src = musicUrl;
-    soundToggle.style.display = 'flex';
-    // Пытаемся запустить сразу (браузер может заблокировать)
+  /* ===== ЧАСТИЦЫ ДЛЯ КИБЕРПАНКА ===== */
+  if (game.id === 'cyberpunk2077') {
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (4 + Math.random() * 6) + 's';
+      p.style.animationDelay = (Math.random() * 5) + 's';
+      p.style.opacity = 0.3 + Math.random() * 0.7;
+      particlesBox.appendChild(p);
+    }
+  }
+
+  /* ===== МУЗЫКА ===== */
+  const extra = BUILTIN_EXTRA[game.id];
+  if (extra && extra.musicUrl) {
+    bgMusic.src = extra.musicUrl;
     bgMusic.volume = 0.5;
-    const playPromise = bgMusic.play();
-    if (playPromise !== undefined) {
-      playPromise.then(() => {
+    soundToggle.classList.add('visible');
+
+    // Пытаемся запустить автоматически
+    const tryPlay = () => {
+      const promise = bgMusic.play();
+      if (promise !== undefined) {
+        promise.then(() => {
+          soundIcon.textContent = '🔊';
+          soundLabel.textContent = 'Выключить звук';
+        }).catch(() => {
+          soundIcon.textContent = '🔇';
+          soundLabel.textContent = 'Включить звук';
+        });
+      }
+    };
+    tryPlay();
+
+    // Если браузер заблокировал автоплей — запустим при первом клике по странице
+    const firstClick = () => {
+      if (bgMusic.paused && !bgMusic.dataset.userStopped) {
+        tryPlay();
+      }
+      document.removeEventListener('click', firstClick);
+    };
+    document.addEventListener('click', firstClick);
+
+    // Кнопка звука
+    soundToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (bgMusic.paused) {
+        bgMusic.dataset.userStopped = '';
+        bgMusic.play();
         soundIcon.textContent = '🔊';
         soundLabel.textContent = 'Выключить звук';
-      }).catch(() => {
+      } else {
+        bgMusic.dataset.userStopped = '1';
+        bgMusic.pause();
         soundIcon.textContent = '🔇';
         soundLabel.textContent = 'Включить звук';
-      });
-    }
+      }
+    });
   }
 
   content.innerHTML = `
@@ -306,19 +367,6 @@ if (!game) {
     <div class="footer">© ORSTHO GAMES</div>
   `;
 }
-
-/* КНОПКА ЗВУКА */
-soundToggle.addEventListener('click', () => {
-  if (bgMusic.paused) {
-    bgMusic.play();
-    soundIcon.textContent = '🔊';
-    soundLabel.textContent = 'Выключить звук';
-  } else {
-    bgMusic.pause();
-    soundIcon.textContent = '🔇';
-    soundLabel.textContent = 'Включить звук';
-  }
-});
 </script>
 </body>
 </html>
