@@ -79,5 +79,119 @@ window.GAMES_DATA = [
     guides:[
       {num:'01', title:'Прохождение', sub:'Советы по физике', content:'<h3>Гравипушка</h3><p>Используйте предметы как оружие.</p>'}
     ]
+  },
+  {
+    id:'disco', name:'Disco Elysium', tag:'RPG', cat:'rpg',
+    gradient:'linear-gradient(135deg,#1a1a2e,#7b2ff7)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/632470/header.jpg',
+    desc:'Уникальная RPG без боёв, с глубокими диалогами и психологическим сюжетом.',
+    facts:'Metacritic: 97/100. Одна из самых высокооценённых RPG в истории.',
+    guides:[
+      {num:'01', title:'Как играть', sub:'Советы по диалогам', content:'<h3>Навыки</h3><p>Развивайте красноречие и наблюдательность.</p>'},
+      {num:'02', title:'Все мысли', sub:'Как открыть внутренние монологи', content:'<h3>Внутренние мысли</h3><p>Слушайте свои навыки и экспериментируйте с выбором.</p>'}
+    ]
+  },
+  {
+    id:'tlou', name:'The Last of Us', tag:'Action-Adventure', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#8b4513)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/header.jpg',
+    desc:'Постапокалиптическая драма о Джоэле и Элли. Эмоциональная история и напряжённый геймплей.',
+    facts:'Metacritic: 95/100. Одна из самых значимых игр 2010-х.',
+    guides:[
+      {num:'01', title:'Выживание', sub:'Тактика и ресурсы', content:'<h3>Тихий стиль</h3><p>Используйте скрытность и импровизированное оружие.</p>'},
+      {num:'02', title:'Как собрать все предметы', sub:'Секреты и коллекционные', content:'<h3>Ищите в углах</h3><p>Многие предметы спрятаны в труднодоступных местах.</p>'}
+    ]
+  },
+  {
+    id:'mass_effect2', name:'Mass Effect 2', tag:'RPG', cat:'rpg',
+    gradient:'linear-gradient(135deg,#1a1a2e,#00b4d8)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/24980/header.jpg',
+    desc:'Космическая RPG о Шепарде и команде «Нормандии». Одна из лучших игр BioWare.',
+    facts:'Metacritic: 94/100.',
+    guides:[
+      {num:'01', title:'Выбор команды', sub:'Кого брать в отряд', content:'<h3>Лучшие напарники</h3><p>Гаррус и Миранда — универсальный выбор.</p>'},
+      {num:'02', title:'Все концовки', sub:'Как получить лучший финал', content:'<h3>Подготовка</h3><p>Прокачивайте команду и выполняйте задания на лояльность.</p>'}
+    ]
+  },
+  {
+    id:'dark_souls', name:'Dark Souls', tag:'Action RPG', cat:'rpg',
+    gradient:'linear-gradient(135deg,#1a1a2e,#4a4a4a)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/570940/header.jpg',
+    desc:'Легендарный сложный экшен, положивший начало жанру soulslike.',
+    facts:'Metacritic: 89/100. Культовая игра, повлиявшая на индустрию.',
+    guides:[
+      {num:'01', title:'С чего начать', sub:'Первый босс и прокачка', content:'<h3>Начните с рыцаря</h3><p>Сбалансированный класс для новичков.</p>'},
+      {num:'02', title:'Как победить сложных боссов', sub:'Тактика и терпение', content:'<h3>Изучайте паттерны</h3><p>Каждый босс имеет предсказуемые атаки.</p>'}
+    ]
+  },
+  {
+    id:'bloodborne', name:'Bloodborne', tag:'Action RPG', cat:'rpg',
+    gradient:'linear-gradient(135deg,#1a1a2e,#8b0000)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/369520/header.jpg',
+    desc:'Готический экшен от FromSoftware с быстрым боем и мрачной атмосферой.',
+    facts:'Metacritic: 92/100.',
+    guides:[
+      {num:'01', title:'Боевая система', sub:'Как выживать в бою', content:'<h3>Агрессия</h3><p>Игра поощряет наступательный стиль.</p>'}
+    ]
+  },
+  {
+    id:'doom_eternal', name:'DOOM Eternal', tag:'Shooter', cat:'shooter',
+    gradient:'linear-gradient(135deg,#1a1a2e,#e63946)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/782330/header.jpg',
+    desc:'Безумный шутер с быстрым темпом и адреналином.',
+    facts:'Metacritic: 88/100.',
+    guides:[
+      {num:'01', title:'Как выживать', sub:'Ритуал и ресурсы', content:'<h3>Ритуал</h3><p>Убивайте врагов, чтобы получать здоровье и патроны.</p>'}
+    ]
+  },
+  {
+    id:'super_mario', name:'Super Mario Odyssey', tag:'Платформер', cat:'action',
+    gradient:'linear-gradient(135deg,#e63946,#00b4d8)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/225080/header.jpg',
+    desc:'Яркий платформер с Марио и шляпой-напарником Кеппи.',
+    facts:'Metacritic: 97/100.',
+    guides:[
+      {num:'01', title:'Все луны', sub:'Как собрать 100%', content:'<h3>Исследуйте каждый угол</h3><p>Луны спрятаны в самых неожиданных местах.</p>'}
+    ]
+  },
+  {
+    id:'tetris', name:'Tetris', tag:'Puzzle', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#ff00cc)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/1000030/header.jpg',
+    desc:'Классическая головоломка с падающими фигурами.',
+    facts:'Одна из самых продаваемых игр в истории.',
+    guides:[
+      {num:'01', title:'Стратегия', sub:'Как набирать очки', content:'<h3>Тетрис</h3><p>Оставляйте место для длинной фигуры.</p>'}
+    ]
+  },
+  {
+    id:'civilization6', name:'Civilization VI', tag:'Стратегия', cat:'action',
+    gradient:'linear-gradient(135deg,#1a1a2e,#c89b3c)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/289070/header.jpg',
+    desc:'Пошаговая стратегия о развитии цивилизации.',
+    facts:'Metacritic: 88/100.',
+    guides:[
+      {num:'01', title:'С чего начать', sub:'Первые шаги', content:'<h3>Разведка</h3><p>Исследуйте карту и основывайте города.</p>'}
+    ]
+  },
+  {
+    id:'skyrim', name:'The Elder Scrolls V: Skyrim', tag:'RPG', cat:'rpg',
+    gradient:'linear-gradient(135deg,#1a1a2e,#c89b3c)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/72850/header.jpg',
+    desc:'Огромный открытый мир, драконы и свободный выбор.',
+    facts:'Metacritic: 94/100.',
+    guides:[
+      {num:'01', title:'С чего начать', sub:'Первые шаги в Скайриме', content:'<h3>Выбор расы</h3><p>Выбирайте по стилю игры.</p>'}
+    ]
+  },
+  {
+    id:'cyberpunk2077', name:'Cyberpunk 2077', tag:'RPG', cat:'rpg',
+    gradient:'linear-gradient(135deg,#1a1a2e,#ff00cc)',
+    cover:'https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg',
+    desc:'Футуристическая RPG в Найт-Сити с открытым миром.',
+    facts:'После обновлений стала одной из лучших RPG.',
+    guides:[
+      {num:'01', title:'С чего начать', sub:'Первые шаги', content:'<h3>Изучите город</h3><p>Исследуйте Найт-Сити и выполняйте побочные задания.</p>'}
+    ]
   }
 ];
