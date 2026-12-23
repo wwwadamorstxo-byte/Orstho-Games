@@ -129,37 +129,40 @@
   }
   .back-btn:hover{border-color:var(--a2);box-shadow:0 0 14px var(--shadow)}
 
-  main{padding:22px 18px 140px;max-width:1000px;margin:0 auto}
+  main{padding:22px 18px 130px;max-width:1000px;margin:0 auto}
 
-  /* ===== МУЗЫКАЛЬНЫЙ ПЛЕЕР ===== */
+  /* ===== БОКОВОЙ ПОЛУПРОЗРАЧНЫЙ ПЛЕЕР ===== */
   .music-player{
-    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));
-    z-index:120;width:min(92vw,460px);display:none;align-items:center;gap:12px;
-    padding:10px 14px;border-radius:18px;
-    background:rgba(10,10,16,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));
+    z-index:120;width:330px;display:none;align-items:center;gap:10px;
+    padding:9px 12px;border-radius:16px;
+    background:rgba(10,10,16,.72);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
     border:1px solid rgba(255,255,255,.14);
-    box-shadow:0 8px 32px rgba(0,0,0,.55), 0 0 24px var(--shadow);
+    box-shadow:0 8px 28px rgba(0,0,0,.45), 0 0 20px var(--shadow);
+    opacity:.78;transition:opacity .25s ease,transform .25s ease;
     animation:playerIn .35s ease;
   }
   .music-player.visible{display:flex}
-  @keyframes playerIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+  .music-player:hover{opacity:1;transform:translateY(-2px)}
+  @keyframes playerIn{from{opacity:0;transform:translateY(20px)}to{opacity:.78;transform:translateY(0)}}
 
   .mp-cover{
-    width:42px;height:42px;border-radius:12px;flex-shrink:0;
+    width:38px;height:38px;border-radius:10px;flex-shrink:0;
     display:flex;align-items:center;justify-content:center;
     background:linear-gradient(135deg,var(--t1),var(--t2));
-    color:#050507;font-size:18px;font-weight:900;
-    box-shadow:0 0 16px var(--shadow);
+    color:#050507;font-size:16px;font-weight:900;
+    box-shadow:0 0 14px var(--shadow);
   }
   .mp-info{flex:1;min-width:0}
-  .mp-title{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
-  .mp-sub{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .mp-title{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+  .mp-sub{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 
-  .mp-eq{display:flex;align-items:flex-end;gap:3px;height:20px;flex-shrink:0}
+  .mp-eq{display:flex;align-items:flex-end;gap:2px;height:16px;flex-shrink:0}
   .mp-eq span{
-    width:3px;height:5px;border-radius:2px;background:var(--a2);
+    width:3px;height:4px;border-radius:2px;background:var(--a2);
     animation:eqBounce .9s ease-in-out infinite;
-    animation-play-state:paused;opacity:.45;
+    animation-play-state:paused;opacity:.35;
   }
   .music-player.playing .mp-eq span{animation-play-state:running;opacity:1}
   .mp-eq span:nth-child(1){animation-delay:0s}
@@ -167,21 +170,21 @@
   .mp-eq span:nth-child(3){animation-delay:.3s}
   .mp-eq span:nth-child(4){animation-delay:.45s}
   @keyframes eqBounce{
-    0%,100%{height:5px}
-    50%{height:18px}
+    0%,100%{height:4px}
+    50%{height:15px}
   }
 
   .mp-btn{
-    width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
-    background:rgba(255,255,255,.08);color:#fff;font-size:16px;cursor:pointer;
+    width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.08);color:#fff;font-size:14px;cursor:pointer;
     display:flex;align-items:center;justify-content:center;flex-shrink:0;
     transition:all .2s ease;
   }
-  .mp-btn:hover{border-color:var(--a2);box-shadow:0 0 14px var(--shadow);transform:scale(1.06)}
+  .mp-btn:hover{border-color:var(--a2);box-shadow:0 0 12px var(--shadow);transform:scale(1.06)}
   .mp-btn.play{background:linear-gradient(135deg,var(--t1),var(--t2));color:#050507;border:none}
 
-  .mp-volume-wrap{display:flex;align-items:center;gap:6px;flex-shrink:0}
-  .mp-volume{width:60px;accent-color:var(--a2);cursor:pointer}
+  .mp-volume-wrap{display:flex;align-items:center;gap:5px;flex-shrink:0}
+  .mp-volume{width:48px;accent-color:var(--a2);cursor:pointer}
 
   .game-hero{height:240px;border-radius:20px;position:relative;overflow:hidden;margin-bottom:18px;border:1px solid var(--border)}
   .game-hero::before{content:"";position:absolute;inset:0;background:var(--cover-gradient);opacity:.85}
@@ -243,8 +246,13 @@
 
   .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:48px;padding-bottom:env(safe-area-inset-bottom)}
 
-  @media(max-width:520px){
+  @media(max-width:768px){
+    .music-player{
+      left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+      width:auto;opacity:.88;
+    }
     .mp-volume-wrap{display:none}
+    main{padding-bottom:110px}
   }
 </style>
 </head>
@@ -258,7 +266,7 @@
 </header>
 <main id="content"></main>
 
-<!-- ===== ПЛЕЕР ===== -->
+<!-- ===== БОКОВОЙ ПЛЕЕР ===== -->
 <div class="music-player" id="musicPlayer">
   <div class="mp-cover" id="mpCover">🎵</div>
   <div class="mp-info">
@@ -268,7 +276,7 @@
   <div class="mp-eq"><span></span><span></span><span></span><span></span></div>
   <button class="mp-btn play" id="mpPlay" title="Play/Pause">▶</button>
   <div class="mp-volume-wrap">
-    <button class="mp-btn" id="mpMute" title="Звук">🔊</button>
+    <button class="mp-btn" id="mpMute" title="Звук">🔇</button>
     <input type="range" class="mp-volume" id="mpVolume" min="0" max="100" value="65">
   </div>
 </div>
@@ -279,7 +287,7 @@
 <!-- Скрытый контейнер YouTube API -->
 <div id="ytPlayer" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"></div>
 
-<script src="data.js?v=16"></script>
+<script src="data.js?v=17"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 /* ===== ДАННЫЕ ДЛЯ ИГР ===== */
@@ -294,8 +302,8 @@ const BUILTIN_EXTRA = {
     trackSub: 'Cyberpunk 2077 (официальный трейлер)',
     videos: [
       { title:'Cyberpunk 2077 — Официальный кинематографичный трейлер (Hyper — Spoiler)', url:'https://www.youtube.com/embed/8X2kIfS6fb8' },
-      { title:'Cyberpunk 2077: Phantom Liberty — Официальный трейлер', url:'https://www.youtube.com/embed/TxKQyChVfEY' },
-      { title:'Cyberpunk 2077 — Финальный трейлер (Launch Trailer)', url:'https://www.youtube.com/embed/UnF2mC1gM8A' }
+      { title:'Cyberpunk 2077 — E3 2019 трейлер (Киану Ривз)', url:'https://www.youtube.com/embed/q6yHOfv7h4c' },
+      { title:'Cyberpunk 2077 — Геймплейный трейлер', url:'https://www.youtube.com/embed/vjF9GgrY9c0' }
     ]
   },
   witcher3: {
@@ -307,8 +315,8 @@ const BUILTIN_EXTRA = {
     trackSub: 'Ведьмак 3: Дикая Охота (трейлер)',
     videos: [
       { title:'The Witcher 3 — Кинематографичный трейлер «The Trail»', url:'https://www.youtube.com/embed/c0i88t0Kacs' },
-      { title:'The Witcher 3 — Sword of Destiny', url:'https://www.youtube.com/embed/Yh05x7g0v4E' },
-      { title:'The Witcher 3 — «A Night to Remember»', url:'https://www.youtube.com/embed/Yh05x7g0v4E' }
+      { title:'The Witcher 3 — «A Night to Remember»', url:'https://www.youtube.com/embed/Yh05x7g0v4E' },
+      { title:'The Witcher 3 — Sword of Destiny', url:'https://www.youtube.com/embed/HkZ1Q4z8z0A' }
     ]
   }
 };
@@ -334,11 +342,15 @@ document.documentElement.setAttribute('data-theme', savedTheme);
 
 let ytPlayerObj = null;
 let ytReady = false;
+let audioUnlocked = false;
 
-function setPlayingUI(playing) {
-  player.classList.toggle('playing', playing);
+function setPlayingUI(playing, audible) {
+  // Если звук замьючен/не разблокирован, эквалайзер не бегает
+  const reallyPlaying = playing && (audible !== false);
+  player.classList.toggle('playing', reallyPlaying);
   mpPlay.textContent = playing ? '⏸' : '▶';
 }
+
 function setMuteUI(muted) {
   mpMute.textContent = muted ? '🔇' : '🔊';
 }
@@ -387,35 +399,48 @@ if (!game) {
 
     if (extra.musicType === 'audio') {
       bgAudio.src = extra.musicUrl;
-      bgAudio.volume = 0.6;
+      bgAudio.volume = 0.65;
+      bgAudio.muted = false;
+      setMuteUI(false);
 
-      bgAudio.play().then(() => {
-        setPlayingUI(true);
-        setMuteUI(false);
-      }).catch(() => setPlayingUI(false));
+      const playAudio = () => {
+        bgAudio.play().then(() => {
+          setPlayingUI(true, true);
+          setMuteUI(false);
+        }).catch(() => {
+          setPlayingUI(false, false);
+          setMuteUI(true);
+        });
+      };
+      playAudio();
 
-      const unlock = () => {
+      const unlockAudio = () => {
         if (bgAudio.paused && !bgAudio.dataset.userStopped) {
+          bgAudio.muted = false;
           bgAudio.play().then(() => {
-            setPlayingUI(true);
+            setPlayingUI(true, true);
             setMuteUI(false);
           }).catch(() => {});
         }
-        document.removeEventListener('click', unlock);
-        document.removeEventListener('touchstart', unlock);
+        document.removeEventListener('click', unlockAudio);
+        document.removeEventListener('touchstart', unlockAudio);
       };
-      document.addEventListener('click', unlock);
-      document.addEventListener('touchstart', unlock);
+      document.addEventListener('click', unlockAudio);
+      document.addEventListener('touchstart', unlockAudio);
 
       mpPlay.addEventListener('click', (e) => {
         e.stopPropagation();
         if (bgAudio.paused) {
           delete bgAudio.dataset.userStopped;
-          bgAudio.play().then(() => setPlayingUI(true)).catch(() => {});
+          bgAudio.muted = false;
+          bgAudio.play().then(() => {
+            setPlayingUI(true, true);
+            setMuteUI(false);
+          }).catch(() => {});
         } else {
           bgAudio.dataset.userStopped = '1';
           bgAudio.pause();
-          setPlayingUI(false);
+          setPlayingUI(false, false);
         }
       });
 
@@ -423,10 +448,16 @@ if (!game) {
         e.stopPropagation();
         bgAudio.muted = !bgAudio.muted;
         setMuteUI(bgAudio.muted);
+        setPlayingUI(!bgAudio.paused, !bgAudio.muted);
       });
 
       mpVolume.addEventListener('input', (e) => {
-        bgAudio.volume = e.target.value / 100;
+        const v = parseInt(e.target.value, 10);
+        bgAudio.volume = v / 100;
+        if (v > 0 && bgAudio.muted) {
+          bgAudio.muted = false;
+          setMuteUI(false);
+        }
       });
 
     } else if (extra.musicType === 'youtube') {
@@ -436,7 +467,7 @@ if (!game) {
           width: '1',
           videoId: extra.ytVideoId,
           playerVars: {
-            autoplay: 1,
+            autoplay: 0,
             loop: 1,
             playlist: extra.ytVideoId,
             controls: 0,
@@ -448,30 +479,26 @@ if (!game) {
             onReady: (event) => {
               ytReady = true;
               event.target.setVolume(65);
-              event.target.playVideo();
-
-              setTimeout(() => {
-                if (ytPlayerObj && ytPlayerObj.getPlayerState() !== 1) {
-                  const unlockYT = () => {
-                    if (ytPlayerObj) {
-                      ytPlayerObj.unMute();
-                      ytPlayerObj.setVolume(65);
-                      ytPlayerObj.playVideo();
-                    }
-                    document.removeEventListener('click', unlockYT);
-                    document.removeEventListener('touchstart', unlockYT);
-                  };
-                  document.addEventListener('click', unlockYT);
-                  document.addEventListener('touchstart', unlockYT);
-                }
-              }, 800);
+              event.target.unMute();
+              setMuteUI(false);
+              // Пытаемся запустить
+              tryStartYT();
             },
             onStateChange: (event) => {
-              if (event.data === 1) {
-                setPlayingUI(true);
-                setMuteUI(false);
-              } else if (event.data === 2 || event.data === 0) {
-                setPlayingUI(false);
+              if (!ytPlayerObj) return;
+              const state = event.data;
+              const muted = ytPlayerObj.isMuted ? ytPlayerObj.isMuted() : false;
+              if (state === 1) { // playing
+                if (muted || !audioUnlocked) {
+                  // YouTube играет вхолостую/замьючен — ждём клика пользователя
+                  setPlayingUI(false, false);
+                  setMuteUI(true);
+                } else {
+                  setPlayingUI(true, true);
+                  setMuteUI(false);
+                }
+              } else if (state === 2 || state === 0) { // paused / ended
+                setPlayingUI(false, false);
               }
             }
           }
@@ -482,34 +509,67 @@ if (!game) {
         window.onYouTubeIframeAPIReady();
       }
 
+      function tryStartYT() {
+        if (!ytReady || !ytPlayerObj) return;
+        ytPlayerObj.unMute();
+        ytPlayerObj.setVolume(parseInt(mpVolume.value, 10) || 65);
+        ytPlayerObj.playVideo();
+      }
+
+      // Разблокировка звука по первому клику/тапу в любом месте
+      const unlockYT = () => {
+        if (!ytReady || !ytPlayerObj) return;
+        audioUnlocked = true;
+        ytPlayerObj.unMute();
+        ytPlayerObj.setVolume(parseInt(mpVolume.value, 10) || 65);
+        ytPlayerObj.playVideo();
+        setMuteUI(false);
+        setPlayingUI(true, true);
+      };
+      document.addEventListener('click', unlockYT, { once: true });
+      document.addEventListener('touchstart', unlockYT, { once: true });
+
       mpPlay.addEventListener('click', (e) => {
         e.stopPropagation();
         if (!ytReady || !ytPlayerObj) return;
+        audioUnlocked = true;
         const state = ytPlayerObj.getPlayerState();
         if (state === 1) {
           ytPlayerObj.pauseVideo();
-          setPlayingUI(false);
+          setPlayingUI(false, false);
         } else {
+          ytPlayerObj.unMute();
+          ytPlayerObj.setVolume(parseInt(mpVolume.value, 10) || 65);
           ytPlayerObj.playVideo();
-          setPlayingUI(true);
+          setMuteUI(false);
+          setPlayingUI(true, true);
         }
       });
 
       mpMute.addEventListener('click', (e) => {
         e.stopPropagation();
         if (!ytReady || !ytPlayerObj) return;
+        audioUnlocked = true;
         if (ytPlayerObj.isMuted()) {
           ytPlayerObj.unMute();
+          ytPlayerObj.setVolume(parseInt(mpVolume.value, 10) || 65);
           setMuteUI(false);
+          setPlayingUI(ytPlayerObj.getPlayerState() === 1, true);
         } else {
           ytPlayerObj.mute();
           setMuteUI(true);
+          setPlayingUI(ytPlayerObj.getPlayerState() === 1, false);
         }
       });
 
       mpVolume.addEventListener('input', (e) => {
         if (!ytReady || !ytPlayerObj) return;
-        ytPlayerObj.setVolume(parseInt(e.target.value, 10));
+        const v = parseInt(e.target.value, 10);
+        ytPlayerObj.setVolume(v);
+        if (v > 0 && ytPlayerObj.isMuted()) {
+          ytPlayerObj.unMute();
+          setMuteUI(false);
+        }
       });
     }
   }
