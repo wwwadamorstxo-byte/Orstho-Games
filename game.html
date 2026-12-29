@@ -24,33 +24,39 @@
   body{
     font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;position:relative;
+    transition:background .5s ease,color .4s ease;
   }
 
-  /* ОПТИМИЗИРОВАННЫЙ ЛЁГКИЙ ФОН (1 слой, без mix-blend-mode и hue-rotate) */
+  /* ЛЁГКИЙ АНИМИРОВАННЫЙ ФОН */
   .bg-gradient{
-    position:fixed;inset:-20%;z-index:-1;
+    position:fixed;inset:-25%;z-index:-1;
     background:
       radial-gradient(circle at 20% 25%, var(--t1) 0%, transparent 48%),
       radial-gradient(circle at 80% 30%, var(--t2) 0%, transparent 48%),
       radial-gradient(circle at 55% 85%, var(--t3) 0%, transparent 52%),
       radial-gradient(circle at 10% 90%, var(--t4) 0%, transparent 45%);
-    filter:blur(70px) saturate(140%);
+    filter:blur(70px) saturate(145%);
     opacity:.6;
-    animation:gradientSpread 14s ease-in-out infinite alternate;
+    animation:moveGradient 14s ease-in-out infinite alternate;
+    transition:background .8s ease, opacity .5s ease;
     will-change:transform;
-    transform: translateZ(0);
   }
   html[data-theme="light"] .bg-gradient{opacity:.4}
-
-  @keyframes gradientSpread{
+  @keyframes moveGradient{
     0%{transform:translate3d(0,0,0) scale(1)}
     50%{transform:translate3d(-3%,2%,0) scale(1.06)}
     100%{transform:translate3d(3%,-2%,0) scale(1.03)}
   }
+  body.theme-cyberpunk .bg-gradient{animation:moveGradient 7s ease-in-out infinite alternate, cyberPulse 4s ease-in-out infinite}
+  @keyframes cyberPulse{
+    0%,100%{filter:blur(70px) saturate(160%)}
+    50%{filter:blur(70px) saturate(205%)}
+  }
+  body.theme-witcher .bg-gradient{animation:moveGradient 11s ease-in-out infinite alternate}
 
-  /* ЧАСТИЦЫ: меньше и без тяжёлых теней */
+  /* ЧАСТИЦЫ (немного и без тяжёлых теней) */
   .particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .4s ease}
-  body.theme-cyberpunk .particles{opacity:.85}
+  body.theme-cyberpunk .particles{opacity:.8}
   .particle{
     position:absolute;width:2px;height:2px;border-radius:50%;
     background:var(--t2);opacity:.5;
@@ -65,31 +71,27 @@
 
   header{
     position:sticky;top:0;z-index:50;
-    background:var(--hdr);
-    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--border);
-    padding:12px 18px;
-    display:flex;align-items:center;justify-content:space-between;
+    background:var(--hdr);border-bottom:1px solid var(--border);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    padding:12px 18px;display:flex;align-items:center;justify-content:space-between;
     padding-top:calc(12px + env(safe-area-inset-top));
   }
-  .logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
   .logo{
     font-family:'Orbitron',sans-serif;font-weight:900;font-size:19px;letter-spacing:2px;
-    text-transform:uppercase;
+    text-transform:uppercase;text-decoration:none;color:inherit;
     background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-
   .back-btn{
     display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;
     background:var(--surface);border:1px solid var(--border);color:var(--text);
-    font-size:13px;font-weight:600;text-decoration:none;margin-bottom:18px;transition:border-color .2s ease;
+    font-size:13px;font-weight:600;text-decoration:none;margin-bottom:18px;
+    transition:border-color .2s ease;
   }
   .back-btn:hover{border-color:var(--a2)}
+  main{padding:22px 18px 150px;max-width:1000px;margin:0 auto}
 
-  main{padding:22px 18px 140px;max-width:1000px;margin:0 auto}
-
-  /* ПЛАВАЮЩИЙ ПЕРЕТАСКИВАЕМЫЙ ПЛЕЕР */
+  /* ПЛЕЕР */
   .music-player{
     position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));
     z-index:300;width:340px;max-width:calc(100vw - 24px);
@@ -103,7 +105,6 @@
   .music-player.visible{display:flex}
   .music-player:hover{opacity:1}
   .music-player.dragging{opacity:1;cursor:grabbing}
-
   .mp-main{display:flex;align-items:center;gap:10px;width:100%}
   .mp-cover{
     width:38px;height:38px;border-radius:10px;flex-shrink:0;
@@ -115,40 +116,27 @@
   .mp-title{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
   .mp-sub{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
   .mp-eq{display:flex;align-items:flex-end;gap:2px;height:16px;flex-shrink:0;pointer-events:none}
-  .mp-eq span{
-    width:3px;height:4px;border-radius:2px;background:var(--a2);
-    animation:eqBounce .9s ease-in-out infinite;
-    animation-play-state:paused;opacity:.35;
-  }
+  .mp-eq span{width:3px;height:4px;border-radius:2px;background:var(--a2);animation:eqBounce .9s ease-in-out infinite;animation-play-state:paused;opacity:.35}
   .music-player.playing .mp-eq span{animation-play-state:running;opacity:1}
   .mp-eq span:nth-child(1){animation-delay:0s}
   .mp-eq span:nth-child(2){animation-delay:.15s}
   .mp-eq span:nth-child(3){animation-delay:.3s}
   .mp-eq span:nth-child(4){animation-delay:.45s}
   @keyframes eqBounce{0%,100%{height:4px}50%{height:15px}}
-
-  .mp-btn{
-    width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
-    background:rgba(255,255,255,.08);color:#fff;font-size:14px;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .mp-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .mp-btn:hover{border-color:var(--a2)}
   .mp-btn.play{background:linear-gradient(135deg,var(--t1),var(--t2));color:#050507;border:none}
-
   .mp-volume-wrap{display:flex;align-items:center;gap:5px;flex-shrink:0}
   .mp-volume{width:48px;accent-color:var(--a2);cursor:pointer}
-
   .mp-progress{display:flex;align-items:center;gap:8px;width:100%;padding-top:2px}
   .mp-time{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;width:32px;text-align:center;flex-shrink:0;pointer-events:none}
   .mp-seek{flex:1;height:4px;accent-color:var(--a2);cursor:pointer;min-width:0}
 
-  .game-hero{height:240px;border-radius:20px;position:relative;overflow:hidden;margin-bottom:18px;border:1px solid var(--border)}
+  /* ГЕРОЙ */
+  .game-hero{height:230px;border-radius:20px;position:relative;overflow:hidden;margin-bottom:18px;border:1px solid var(--border)}
   .game-hero::before{content:"";position:absolute;inset:0;background:var(--cover-gradient);opacity:.85}
   .game-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-  .game-hero-title{
-    position:relative;z-index:1;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;
-    height:100%;background:linear-gradient(transparent,rgba(0,0,0,.82));
-  }
+  .game-hero-title{position:relative;z-index:1;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;background:linear-gradient(transparent,rgba(0,0,0,.82))}
   .game-hero-title h1{font-family:'Orbitron',sans-serif;font-size:28px;margin:0;color:#fff}
   .game-hero-title .tag{font-size:12px;color:var(--a2);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
 
@@ -157,42 +145,91 @@
   .info-chip .label{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:3px}
   .info-chip .value{font-weight:600;color:var(--text)}
 
-  .info-box{
-    background:var(--surface);border:1px solid var(--border);border-radius:14px;
-    padding:14px 16px;margin-bottom:16px;font-size:14px;line-height:1.65;color:var(--muted);
+  /* ТАБЫ */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin: 20px 0 18px;}
+  .tab-btn{
+    padding:10px 16px;border-radius:12px;border:1px solid var(--border);
+    background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;
+    cursor:pointer;transition:all .2s ease;
   }
+  .tab-btn:hover{border-color:var(--a2);color:var(--text)}
+  .tab-btn.active{
+    background:linear-gradient(135deg,var(--t1),var(--t2));
+    color:#050507;border-color:transparent;
+  }
+
+  .tab-panel{display:none;animation:panelIn .3s ease}
+  .tab-panel.active{display:block}
+  @keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  /* БЛОКИ */
+  .info-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:14px;line-height:1.65;color:var(--muted)}
   .info-box strong{color:var(--text)}
+  .info-box h3{font-family:'Orbitron',sans-serif;font-size:15px;margin-bottom:8px;color:var(--a2)}
 
-  h2{
-    font-family:'Orbitron',sans-serif;font-weight:700;font-size:18px;margin:28px 0 14px;
-    letter-spacing:1px;display:flex;align-items:center;gap:10px;
-  }
-  h2::before{
-    content:"";width:5px;height:22px;border-radius:3px;
-    background:linear-gradient(180deg,var(--t1),var(--t2));
-  }
-
-  .video-center{
-    max-width:100%;margin:0 auto 22px;border-radius:18px;overflow:hidden;
-    border:1px solid var(--border);background:#000;
-  }
+  /* ТРЕЙЛЕР */
+  .video-center{max-width:100%;margin:0 auto 22px;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:#000}
   .video-center .video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000}
   .video-center iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .video-caption{
-    padding:12px 16px;font-size:13px;color:var(--muted);
-    background:var(--surface-2);border-top:1px solid var(--border);
-    display:flex;justify-content:space-between;align-items:center;gap:10px;
-  }
+  .video-caption{padding:12px 16px;font-size:13px;color:var(--muted);background:var(--surface-2);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
   .video-caption a{color:var(--a2);text-decoration:none;font-size:11px;flex-shrink:0}
 
-  details.guide-block{
-    background:var(--surface);border:1px solid var(--border);border-radius:16px;
-    margin-bottom:12px;overflow:hidden;
+  /* СПИСКИ ОРУЖИЯ/БРОНИ */
+  .gear-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .gear-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .25s ease,border-color .25s ease}
+  .gear-card:hover{transform:translateY(-4px);border-color:var(--a2)}
+  .gear-img{height:110px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--t1),var(--t2));display:flex;align-items:center;justify-content:center;font-size:34px}
+  .gear-body{padding:12px 14px}
+  .gear-name{font-weight:700;font-size:14px;margin-bottom:4px}
+  .gear-type{font-size:11px;color:var(--a2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+  .gear-where{font-size:12px;color:var(--muted);line-height:1.5}
+  .gear-rarity{display:inline-block;margin-top:8px;font-size:10px;font-weight:700;letter-spacing:.5px;padding:3px 8px;border-radius:8px;background:rgba(0,229,255,.12);color:var(--a2)}
+
+  /* ЛОКАЦИИ С КАРТОЙ */
+  .map-wrap{
+    position:relative;border-radius:16px;overflow:hidden;
+    border:1px solid var(--border);background:var(--surface);
+    margin-bottom:16px;
   }
-  details.guide-block summary{
-    padding:16px 18px;cursor:pointer;font-weight:700;font-size:15px;
-    display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;list-style:none;
+  .map-svg{width:100%;height:auto;display:block;background:linear-gradient(160deg,rgba(0,0,0,.35),rgba(0,0,0,.1))}
+  .map-marker{
+    position:absolute;transform:translate(-50%,-50%);
+    width:22px;height:22px;border-radius:50%;
+    background:var(--a2);border:3px solid #050507;
+    box-shadow:0 0 12px var(--a2);
+    cursor:pointer;
+    transition:transform .2s ease;
+    animation:markerPulse 2s ease-in-out infinite;
   }
+  .map-marker:hover{transform:translate(-50%,-50%) scale(1.25)}
+  @keyframes markerPulse{0%,100%{box-shadow:0 0 8px var(--a2)}50%{box-shadow:0 0 20px var(--a2)}}
+  .map-marker-label{
+    position:absolute;left:50%;top:100%;transform:translateX(-50%) translateY(4px);
+    white-space:nowrap;font-size:10px;font-weight:700;color:#fff;
+    background:rgba(0,0,0,.7);padding:2px 6px;border-radius:6px;
+    pointer-events:none;opacity:0;transition:opacity .2s ease;
+  }
+  .map-marker:hover .map-marker-label{opacity:1}
+
+  .loc-list{display:flex;flex-direction:column;gap:8px}
+  .loc-item{padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border)}
+  .loc-name{font-weight:700;font-size:14px;margin-bottom:3px}
+  .loc-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+  /* КОНЦОВКИ */
+  .ending-item{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--border);margin-bottom:10px}
+  .ending-name{font-family:'Orbitron',sans-serif;font-weight:700;font-size:14px;margin-bottom:4px;color:var(--a2)}
+  .ending-desc{font-size:13px;color:var(--muted);line-height:1.55}
+
+  /* СИСТЕМНЫЕ ТРЕБОВАНИЯ */
+  .sysreq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .sysreq-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+  .sysreq-card h4{font-family:'Orbitron',sans-serif;font-size:13px;margin-bottom:8px;color:var(--a2);letter-spacing:.5px}
+  .sysreq-card p{font-size:13px;color:var(--muted);line-height:1.6}
+
+  /* ГАЙДЫ */
+  details.guide-block{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:12px;overflow:hidden}
+  details.guide-block summary{padding:16px 18px;cursor:pointer;font-weight:700;font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;list-style:none}
   details.guide-block summary::-webkit-details-marker{display:none}
   details.guide-block summary small{font-weight:400;font-size:12px;color:var(--a2);display:block;width:100%}
   .guide-article{padding:0 18px 18px;font-size:14px;line-height:1.7;color:var(--text)}
@@ -206,6 +243,8 @@
     .music-player{right:12px;left:auto;bottom:calc(14px + env(safe-area-inset-bottom));width:300px;opacity:.9}
     .mp-volume-wrap{display:none}
     main{padding-bottom:120px}
+    .game-hero{height:190px}
+    .game-hero-title h1{font-size:22px}
   }
 </style>
 </head>
@@ -213,12 +252,11 @@
 <div class="bg-gradient"></div>
 <div class="particles" id="particles"></div>
 <header>
-  <a class="logo-wrap" href="index.html">
-    <div class="logo">ORSTHO GAMES</div>
-  </a>
+  <a class="logo" href="index.html">ORSTHO GAMES</a>
 </header>
 <main id="content"></main>
 
+<!-- ПЕРЕТАСКИВАЕМЫЙ ПЛЕЕР -->
 <div class="music-player" id="musicPlayer">
   <div class="mp-main">
     <div class="mp-cover" id="mpCover">🎵</div>
@@ -242,29 +280,44 @@
 
 <div id="ytPlayer" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"></div>
 
-<script src="data.js?v=21"></script>
+<script src="data.js?v=30"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 const BUILTIN_EXTRA = {
   cyberpunk2077: {
     theme: { t1:'#fcee0a', t2:'#00f0ff', t3:'#ff003c', t4:'#7a00ff' },
     bodyClass: 'theme-cyberpunk',
-    musicType: 'youtube',
     ytVideoId: '8X2kIfS6fb8',
     trackTitle: 'Hyper — Spoiler',
     trackSub: 'Cyberpunk 2077 (официальный трейлер)',
     trailerVideoId: '8X2kIfS6fb8',
-    trailerTitle: 'Cyberpunk 2077 — Официальный кинематографичный трейлер (Hyper — Spoiler)'
+    trailerTitle: 'Cyberpunk 2077 — Официальный кинематографичный трейлер',
+    mapMarkers: [
+      {x:22, y:40, name:'Уотсон'},
+      {x:48, y:28, name:'Сити-Центр'},
+      {x:72, y:36, name:'Вестбрук'},
+      {x:62, y:62, name:'Хейвуд'},
+      {x:30, y:70, name:'Санто-Доминго'},
+      {x:86, y:66, name:'Пасифика'},
+      {x:78, y:18, name:'Догтаун'}
+    ]
   },
   witcher3: {
     theme: { t1:'#8b0000', t2:'#c89b3c', t3:'#2e4a3b', t4:'#4a1c10' },
     bodyClass: 'theme-witcher',
-    musicType: 'youtube',
     ytVideoId: 'bLRzzFv2CDE',
     trackTitle: 'The Wolven Storm (Песня Присциллы)',
     trackSub: 'Ведьмак 3: Дикая Охота',
     trailerVideoId: 'c0i88t0Kacs',
-    trailerTitle: 'The Witcher 3 — Кинематографичный трейлер «The Trail»'
+    trailerTitle: 'The Witcher 3 — Кинематографичный трейлер «The Trail»',
+    mapMarkers: [
+      {x:18, y:35, name:'Белый Сад'},
+      {x:36, y:52, name:'Велен'},
+      {x:52, y:46, name:'Новиград'},
+      {x:72, y:28, name:'Скеллиге'},
+      {x:60, y:66, name:'Каэр Морхен'},
+      {x:82, y:72, name:'Туссент'}
+    ]
   }
 };
 
@@ -295,37 +348,33 @@ let audioUnlocked = false;
 let isSeeking = false;
 let ytTimer = null;
 
-function formatTime(sec) {
-  if (!sec || isNaN(sec) || sec < 0) return '0:00';
+function formatTime(sec){
+  if(!sec || isNaN(sec) || sec < 0) return '0:00';
   sec = Math.floor(sec);
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return m + ':' + (s < 10 ? '0' : '') + s;
+  const m = Math.floor(sec/60), s = sec%60;
+  return m + ':' + (s<10?'0':'') + s;
 }
-function setPlayingUI(playing, audible) {
-  const reallyPlaying = playing && (audible !== false);
-  player.classList.toggle('playing', reallyPlaying);
+function setPlayingUI(playing, audible){
+  const really = playing && (audible !== false);
+  player.classList.toggle('playing', really);
   mpPlay.textContent = playing ? '⏸' : '▶';
 }
-function setMuteUI(muted) {
-  mpMute.textContent = muted ? '🔇' : '🔊';
-}
-function updateProgress(cur, dur) {
-  if (!isSeeking) {
-    const safeDur = (dur && isFinite(dur) && dur > 0) ? dur : 100;
-    if (dur && isFinite(dur) && dur > 0) mpSeek.max = dur;
-    mpSeek.value = Math.min(cur || 0, safeDur);
+function setMuteUI(muted){ mpMute.textContent = muted ? '🔇' : '🔊'; }
+function updateProgress(cur, dur){
+  if(!isSeeking){
+    const safeDur = (dur && isFinite(dur) && dur>0) ? dur : 100;
+    if(dur && isFinite(dur) && dur>0) mpSeek.max = dur;
+    mpSeek.value = Math.min(cur||0, safeDur);
   }
-  mpTimeCur.textContent = formatTime(cur || 0);
-  mpTimeDur.textContent = formatTime(dur || 0);
+  mpTimeCur.textContent = formatTime(cur||0);
+  mpTimeDur.textContent = formatTime(dur||0);
 }
 
-(function makeDraggable() {
-  let dragging = false;
-  let startX = 0, startY = 0, startLeft = 0, startTop = 0;
-
-  function onDown(e) {
-    if (e.target.closest('button, input, a')) return;
+/* ПЕРЕТАСКИВАНИЕ ПЛЕЕРА */
+(function makeDraggable(){
+  let dragging = false, startX=0, startY=0, startLeft=0, startTop=0;
+  function onDown(e){
+    if(e.target.closest('button, input, a')) return;
     const rect = player.getBoundingClientRect();
     dragging = true;
     player.classList.add('dragging');
@@ -334,73 +383,63 @@ function updateProgress(cur, dur) {
     player.style.right = 'auto';
     player.style.bottom = 'auto';
     player.style.transform = 'none';
-    startX = e.clientX;
-    startY = e.clientY;
-    startLeft = rect.left;
-    startTop = rect.top;
+    startX = e.clientX; startY = e.clientY;
+    startLeft = rect.left; startTop = rect.top;
     e.preventDefault();
   }
-  function onMove(e) {
-    if (!dragging) return;
+  function onMove(e){
+    if(!dragging) return;
     const rect = player.getBoundingClientRect();
-    let newLeft = startLeft + (e.clientX - startX);
-    let newTop = startTop + (e.clientY - startY);
-    const maxLeft = window.innerWidth - rect.width - 8;
-    const maxTop = window.innerHeight - rect.height - 8;
-    newLeft = Math.max(8, Math.min(newLeft, maxLeft));
-    newTop = Math.max(8, Math.min(newTop, maxTop));
-    player.style.left = newLeft + 'px';
-    player.style.top = newTop + 'px';
+    let nl = startLeft + (e.clientX - startX);
+    let nt = startTop + (e.clientY - startY);
+    const maxL = window.innerWidth - rect.width - 8;
+    const maxT = window.innerHeight - rect.height - 8;
+    nl = Math.max(8, Math.min(nl, maxL));
+    nt = Math.max(8, Math.min(nt, maxT));
+    player.style.left = nl + 'px';
+    player.style.top = nt + 'px';
     e.preventDefault();
   }
-  function onUp() {
-    if (!dragging) return;
-    dragging = false;
-    player.classList.remove('dragging');
-  }
-
+  function onUp(){ if(!dragging) return; dragging=false; player.classList.remove('dragging'); }
   player.addEventListener('mousedown', onDown);
   window.addEventListener('mousemove', onMove);
   window.addEventListener('mouseup', onUp);
-  player.addEventListener('touchstart', onDown, { passive: false });
-  window.addEventListener('touchmove', onMove, { passive: false });
+  player.addEventListener('touchstart', onDown, {passive:false});
+  window.addEventListener('touchmove', onMove, {passive:false});
   window.addEventListener('touchend', onUp);
 })();
 
-if (!game) {
-  content.innerHTML = `
-    <a class="back-btn" href="index.html">← На главную</a>
-    <div class="info-box"><strong>Игра не найдена.</strong> Вернитесь на главную.</div>
-  `;
+if(!game){
+  content.innerHTML = `<a class="back-btn" href="index.html">← На главную</a><div class="info-box"><strong>Игра не найдена.</strong></div>`;
 } else {
   const extra = BUILTIN_EXTRA[game.id];
-  if (extra) {
-    if (!game.theme) game.theme = extra.theme;
-    if (extra.bodyClass) document.body.classList.add(extra.bodyClass);
+  if(extra){
+    if(!game.theme) game.theme = extra.theme;
+    if(extra.bodyClass) document.body.classList.add(extra.bodyClass);
   }
-
   document.title = game.name + ' — ORSTHO GAMES';
 
-  if (game.theme) {
+  if(game.theme){
     const rs = document.documentElement.style;
-    if (game.theme.t1) { rs.setProperty('--t1', game.theme.t1); rs.setProperty('--a1', game.theme.t1); }
-    if (game.theme.t2) { rs.setProperty('--t2', game.theme.t2); rs.setProperty('--a2', game.theme.t2); }
-    if (game.theme.t3) rs.setProperty('--t3', game.theme.t3);
-    if (game.theme.t4) rs.setProperty('--t4', game.theme.t4);
+    if(game.theme.t1){ rs.setProperty('--t1', game.theme.t1); rs.setProperty('--a1', game.theme.t1); }
+    if(game.theme.t2){ rs.setProperty('--t2', game.theme.t2); rs.setProperty('--a2', game.theme.t2); }
+    if(game.theme.t3) rs.setProperty('--t3', game.theme.t3);
+    if(game.theme.t4) rs.setProperty('--t4', game.theme.t4);
   }
 
-  if (game.id === 'cyberpunk2077') {
-    for (let i = 0; i < 12; i++) {
+  if(game.id === 'cyberpunk2077'){
+    for(let i=0;i<12;i++){
       const p = document.createElement('div');
       p.className = 'particle';
-      p.style.left = Math.random() * 100 + '%';
-      p.style.animationDuration = (4 + Math.random() * 4) + 's';
-      p.style.animationDelay = (Math.random() * 5) + 's';
+      p.style.left = Math.random()*100 + '%';
+      p.style.animationDuration = (4 + Math.random()*4) + 's';
+      p.style.animationDelay = (Math.random()*5) + 's';
       particlesBox.appendChild(p);
     }
   }
 
-  if (extra && extra.trackTitle) {
+  /* МУЗЫКА */
+  if(extra && extra.trackTitle){
     player.classList.add('visible');
     mpTitle.textContent = extra.trackTitle;
     mpSub.textContent = extra.trackSub;
@@ -408,126 +447,97 @@ if (!game) {
 
     window.onYouTubeIframeAPIReady = () => {
       ytPlayerObj = new YT.Player('ytPlayer', {
-        height: '1', width: '1',
+        height:'1', width:'1',
         videoId: extra.ytVideoId,
-        playerVars: {
-          autoplay: 0, loop: 1, playlist: extra.ytVideoId,
-          controls: 0, playsinline: 1, rel: 0, modestbranding: 1
-        },
-        events: {
-          onReady: (event) => {
+        playerVars:{ autoplay:0, loop:1, playlist: extra.ytVideoId, controls:0, playsinline:1, rel:0, modestbranding:1 },
+        events:{
+          onReady:(ev)=>{
             ytReady = true;
-            event.target.setVolume(65);
-            event.target.unMute();
+            ev.target.setVolume(65);
+            ev.target.unMute();
             setMuteUI(false);
             tryStartYT();
             ytTimer = setInterval(syncYTProgress, 500);
           },
-          onStateChange: (event) => {
-            if (!ytPlayerObj) return;
-            const state = event.data;
+          onStateChange:(ev)=>{
+            if(!ytPlayerObj) return;
+            const st = ev.data;
             const muted = ytPlayerObj.isMuted ? ytPlayerObj.isMuted() : false;
-            if (state === 1) {
-              if (muted || !audioUnlocked) {
-                setPlayingUI(false, false);
-                setMuteUI(true);
-              } else {
-                setPlayingUI(true, true);
-                setMuteUI(false);
-              }
-            } else if (state === 2 || state === 0) {
-              setPlayingUI(false, false);
+            if(st === 1){
+              if(muted || !audioUnlocked){ setPlayingUI(false,false); setMuteUI(true); }
+              else { setPlayingUI(true,true); setMuteUI(false); }
+            } else if(st === 2 || st === 0){
+              setPlayingUI(false,false);
             }
           }
         }
       });
     };
-
-    if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
-
-    function tryStartYT() {
-      if (!ytReady || !ytPlayerObj) return;
-      ytPlayerObj.unMute();
-      ytPlayerObj.setVolume(parseInt(mpVolume.value, 10) || 65);
-      ytPlayerObj.playVideo();
+    if(window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+    function tryStartYT(){ if(!ytReady || !ytPlayerObj) return; ytPlayerObj.unMute(); ytPlayerObj.setVolume(parseInt(mpVolume.value,10)||65); ytPlayerObj.playVideo(); }
+    function syncYTProgress(){
+      if(!ytReady || !ytPlayerObj || typeof ytPlayerObj.getDuration !== 'function') return;
+      const d = ytPlayerObj.getDuration(), c = ytPlayerObj.getCurrentTime();
+      if(d>0) updateProgress(c,d);
     }
-    function syncYTProgress() {
-      if (!ytReady || !ytPlayerObj || typeof ytPlayerObj.getDuration !== 'function') return;
-      const dur = ytPlayerObj.getDuration();
-      const cur = ytPlayerObj.getCurrentTime();
-      if (dur > 0) updateProgress(cur, dur);
-    }
-
     const unlockYT = () => {
-      if (!ytReady || !ytPlayerObj) return;
+      if(!ytReady || !ytPlayerObj) return;
       audioUnlocked = true;
       ytPlayerObj.unMute();
-      ytPlayerObj.setVolume(parseInt(mpVolume.value, 10) || 65);
+      ytPlayerObj.setVolume(parseInt(mpVolume.value,10)||65);
       ytPlayerObj.playVideo();
       setMuteUI(false);
-      setPlayingUI(true, true);
+      setPlayingUI(true,true);
     };
-    document.addEventListener('click', unlockYT, { once: true });
-    document.addEventListener('touchstart', unlockYT, { once: true });
+    document.addEventListener('click', unlockYT, {once:true});
+    document.addEventListener('touchstart', unlockYT, {once:true});
 
-    mpPlay.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (!ytReady || !ytPlayerObj) return;
+    mpPlay.addEventListener('click',(e)=>{
+      e.stopPropagation(); if(!ytReady||!ytPlayerObj) return;
       audioUnlocked = true;
-      const state = ytPlayerObj.getPlayerState();
-      if (state === 1) {
-        ytPlayerObj.pauseVideo();
-        setPlayingUI(false, false);
-      } else {
-        ytPlayerObj.unMute();
-        ytPlayerObj.setVolume(parseInt(mpVolume.value, 10) || 65);
-        ytPlayerObj.playVideo();
-        setMuteUI(false);
-        setPlayingUI(true, true);
-      }
+      const st = ytPlayerObj.getPlayerState();
+      if(st === 1){ ytPlayerObj.pauseVideo(); setPlayingUI(false,false); }
+      else { ytPlayerObj.unMute(); ytPlayerObj.setVolume(parseInt(mpVolume.value,10)||65); ytPlayerObj.playVideo(); setMuteUI(false); setPlayingUI(true,true); }
     });
-
-    mpMute.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (!ytReady || !ytPlayerObj) return;
+    mpMute.addEventListener('click',(e)=>{
+      e.stopPropagation(); if(!ytReady||!ytPlayerObj) return;
       audioUnlocked = true;
-      if (ytPlayerObj.isMuted()) {
+      if(ytPlayerObj.isMuted()){
         ytPlayerObj.unMute();
-        ytPlayerObj.setVolume(parseInt(mpVolume.value, 10) || 65);
+        ytPlayerObj.setVolume(parseInt(mpVolume.value,10)||65);
         setMuteUI(false);
-        setPlayingUI(ytPlayerObj.getPlayerState() === 1, true);
+        setPlayingUI(ytPlayerObj.getPlayerState()===1, true);
       } else {
         ytPlayerObj.mute();
         setMuteUI(true);
-        setPlayingUI(ytPlayerObj.getPlayerState() === 1, false);
+        setPlayingUI(ytPlayerObj.getPlayerState()===1, false);
       }
     });
-
-    mpVolume.addEventListener('input', (e) => {
-      if (!ytReady || !ytPlayerObj) return;
-      const v = parseInt(e.target.value, 10);
+    mpVolume.addEventListener('input',(e)=>{
+      if(!ytReady||!ytPlayerObj) return;
+      const v = parseInt(e.target.value,10);
       ytPlayerObj.setVolume(v);
-      if (v > 0 && ytPlayerObj.isMuted()) {
-        ytPlayerObj.unMute();
-        setMuteUI(false);
-      }
+      if(v>0 && ytPlayerObj.isMuted()){ ytPlayerObj.unMute(); setMuteUI(false); }
     });
-
-    mpSeek.addEventListener('input', (e) => {
-      isSeeking = true;
-      mpTimeCur.textContent = formatTime(parseFloat(e.target.value));
-    });
-    mpSeek.addEventListener('change', (e) => {
-      isSeeking = false;
-      const val = parseFloat(e.target.value);
-      if (ytReady && ytPlayerObj && typeof ytPlayerObj.seekTo === 'function') {
-        ytPlayerObj.seekTo(val, true);
-      }
-    });
+    mpSeek.addEventListener('input',(e)=>{ isSeeking = true; mpTimeCur.textContent = formatTime(parseFloat(e.target.value)); });
+    mpSeek.addEventListener('change',(e)=>{ isSeeking=false; const v = parseFloat(e.target.value); if(ytReady&&ytPlayerObj&&typeof ytPlayerObj.seekTo==='function') ytPlayerObj.seekTo(v,true); });
   }
 
+  /* ===== РЕНДЕР СТРАНИЦЫ ===== */
   const trailerId = extra?.trailerVideoId || null;
   const trailerTitle = extra?.trailerTitle || '';
+  const markers = extra?.mapMarkers || [];
+
+  const tabs = [
+    {id:'overview', name:'Обзор'},
+    {id:'guides', name:'Гайды'},
+    {id:'weapons', name:'Оружие'},
+    {id:'armors', name:'Броня'},
+    {id:'locations', name:'Локации'},
+    {id:'endings', name:'Концовки'},
+    {id:'achievements', name:'Достижения'},
+    {id:'sysreq', name:'Системные требования'}
+  ];
 
   content.innerHTML = `
     <a class="back-btn" href="index.html">← Все игры</a>
@@ -541,35 +551,156 @@ if (!game) {
 
     ${game.meta ? `<div class="info-grid">${Object.entries(game.meta).map(([k,v]) => `<div class="info-chip"><div class="label">${k}</div><div class="value">${v}</div></div>`).join('')}</div>` : ''}
 
-    <div class="info-box"><strong>Описание:</strong> ${game.desc}</div>
-    <div class="info-box"><strong>Факты и особенности:</strong> ${game.facts}</div>
+    <div class="tabs">
+      ${tabs.map((t,i)=>`<button class="tab-btn ${i===0?'active':''}" data-tab="${t.id}">${t.name}</button>`).join('')}
+    </div>
 
-    ${trailerId ? `
-      <h2>Трейлер</h2>
-      <div class="video-center">
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/${trailerId}?rel=0&modestbranding=1" title="${trailerTitle}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    <div class="tab-panel active" id="panel-overview">
+      <div class="info-box"><h3>Описание</h3><p>${game.desc}</p></div>
+      <div class="info-box"><h3>Факты и особенности</h3><p>${game.facts}</p></div>
+      ${game.overview ? `<div class="info-box"><h3>Об игре</h3><p>${game.overview}</p></div>` : ''}
+      ${game.world ? `<div class="info-box"><h3>Мир игры</h3><p>${game.world}</p></div>` : ''}
+      ${game.mechanics ? `<div class="info-box"><h3>Механики</h3><p>${game.mechanics}</p></div>` : ''}
+      ${game.chars ? `<div class="info-box"><h3>Персонажи</h3><p>${game.chars}</p></div>` : ''}
+      ${game.dlc ? `<div class="info-box"><h3>DLC и обновления</h3><p>${game.dlc}</p></div>` : ''}
+      ${trailerId ? `
+        <h3 style="margin-top:22px">Трейлер</h3>
+        <div class="video-center">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/${trailerId}?rel=0&modestbranding=1" title="${trailerTitle}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-caption">
+            <span>${trailerTitle}</span>
+            <a href="https://www.youtube.com/watch?v=${trailerId}" target="_blank" rel="noopener">YouTube ↗</a>
+          </div>
         </div>
-        <div class="video-caption">
-          <span>${trailerTitle}</span>
-          <a href="https://www.youtube.com/watch?v=${trailerId}" target="_blank" rel="noopener">YouTube ↗</a>
+      ` : ''}
+    </div>
+
+    <div class="tab-panel" id="panel-guides">
+      <h3 style="margin-bottom:14px">Гайды и прохождения (${game.guides.length})</h3>
+      ${game.guides.map(gd => `
+        <details class="guide-block" open>
+          <summary>
+            <span>${gd.num}. ${gd.title}</span>
+            <small>${gd.sub}</small>
+          </summary>
+          <div class="guide-article">${gd.content}</div>
+        </details>
+      `).join('')}
+    </div>
+
+    <div class="tab-panel" id="panel-weapons">
+      <h3 style="margin-bottom:14px">Оружие (${game.weapons?.length || 0})</h3>
+      <div class="gear-grid">
+        ${(game.weapons||[]).map(w => `
+          <div class="gear-card">
+            <div class="gear-img">🗡️</div>
+            <div class="gear-body">
+              <div class="gear-name">${w.name}</div>
+              <div class="gear-type">${w.type}</div>
+              <div class="gear-where">${w.where}</div>
+              <div class="gear-rarity">${w.rarity}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-armors">
+      <h3 style="margin-bottom:14px">Броня и одежда (${game.armors?.length || 0})</h3>
+      <div class="gear-grid">
+        ${(game.armors||[]).map(a => `
+          <div class="gear-card">
+            <div class="gear-img">🛡️</div>
+            <div class="gear-body">
+              <div class="gear-name">${a.name}</div>
+              <div class="gear-type">${a.type}</div>
+              <div class="gear-where">${a.where}</div>
+              <div class="gear-rarity">${a.rarity}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-locations">
+      <h3 style="margin-bottom:14px">Интерактивная карта</h3>
+      <div class="map-wrap">
+        <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="mapGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--t1)" stop-opacity=".25"/>
+              <stop offset="100%" stop-color="var(--t2)" stop-opacity=".25"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#mapGrad)"/>
+          <path d="M10,60 C25,30 45,70 65,45 C80,25 95,50 90,80" stroke="var(--a2)" stroke-width="0.5" fill="none" opacity=".5"/>
+          <path d="M20,20 C40,40 30,70 50,90" stroke="var(--a1)" stroke-width="0.5" fill="none" opacity=".5"/>
+        </svg>
+        ${markers.map(m => `
+          <div class="map-marker" style="left:${m.x}%;top:${m.y}%" title="${m.name}">
+            <span class="map-marker-label">${m.name}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="loc-list">
+        ${(game.locations||[]).map(l => `
+          <div class="loc-item">
+            <div class="loc-name">${l.name}</div>
+            <div class="loc-desc">${l.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-endings">
+      <h3 style="margin-bottom:14px">Концовки (${game.endings?.length || 0})</h3>
+      ${(game.endings||[]).map(e => `
+        <div class="ending-item">
+          <div class="ending-name">${e.name}</div>
+          <div class="ending-desc">${e.desc}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="tab-panel" id="panel-achievements">
+      <h3 style="margin-bottom:14px">Достижения (${game.achievements?.length || 0})</h3>
+      ${(game.achievements||[]).map(a => `
+        <div class="ending-item">
+          <div class="ending-name">${a.name}</div>
+          <div class="ending-desc">${a.desc}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="tab-panel" id="panel-sysreq">
+      <h3 style="margin-bottom:14px">Системные требования</h3>
+      <div class="sysreq-grid">
+        <div class="sysreq-card">
+          <h4>Минимальные</h4>
+          <p>${game.sysreq?.min || '—'}</p>
+        </div>
+        <div class="sysreq-card">
+          <h4>Рекомендуемые</h4>
+          <p>${game.sysreq?.rec || '—'}</p>
         </div>
       </div>
-    ` : ''}
+    </div>
 
-    <h2>Все гайды, советы и прохождения (${game.guides.length})</h2>
-    ${game.guides.map(gd => `
-      <details class="guide-block" open>
-        <summary>
-          <span>${gd.num}. ${gd.title}</span>
-          <small>${gd.sub}</small>
-        </summary>
-        <div class="guide-article">${gd.content}</div>
-      </details>
-    `).join('')}
-
-    <div class="footer">© ORSTHO GAMES</div>
+    <div class="footer">© ORSTHO GAMES — фанатский портал</div>
   `;
+
+  /* ПЕРЕКЛЮЧЕНИЕ ТАБОВ */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const panel = document.getElementById('panel-' + btn.dataset.tab);
+      if(panel) panel.classList.add('active');
+    });
+  });
 }
 </script>
 </body>
